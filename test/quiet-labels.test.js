@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { recordText as t } from '../src/goals/quiet/labels.js';
+
+// 기록 문장을 고정한다(D13: 역할 이름은 총괄·실행·리뷰, 조사는 받침에 맞춘다).
+test('record sentences are fixed (role names in Korean, particles by final consonant)', () => {
+  assert.equal(t.idleRest('연속 무진척'), '더 진행하지 않고 쉽니다: 연속 무진척');
+  assert.equal(t.askFormatFailed(2), '남은 일 확인 응답 형식을 고치지 못해 이 단계를 건너뜀(연속 2회째)');
+  assert.equal(t.duplicatesRejected(['A', 'B']), '이미 한 일이거나 건너뛴 목표와 같은 후보를 거절함: A / B');
+  assert.equal(t.doneReviewMissing(1), '「남은 일 없음」 검토 응답을 받지 못함(1회째)');
+  assert.equal(t.doneAgreed('끝'), '총괄이 남은 일이 없다고 했고 리뷰가 동의해 쉽니다: 끝');
+  assert.equal(t.doneDisputed('반대'), '리뷰가 「남은 일 없음」에 동의하지 않음: 반대');
+  assert.equal(t.formatRepaired('work', 0), '작업 결과 회신의 형식을 고쳐 받음(형식 수정 1회)');
+  assert.equal(t.formatGaveUp('review'), '리뷰 회신 형식을 2번 고쳐 달라고 했지만 받지 못해 이 단계를 건너뜀');
+  assert.equal(t.blockedRetry('사유', 2), '막힌 목표(사유)를 다시 이어 봄(2회째)');
+  assert.equal(t.hardwareSkipped, '공유 하드웨어가 없어 예약 단계를 건너뛰고 시작함');
+  assert.equal(t.approvalCleared('lead'), '총괄 세션이 승인 대기로 남아 있어 사용할 수 있는 상태로 되돌렸습니다(방해금지 중에는 승인을 기다리는 사람이 없습니다)');
+  assert.equal(t.healLimit('worker', '복구 회차'), '실행 에이전트 복구가 1시간에 3회를 넘어(복구 회차) 이 역할을 쓰는 목표를 건너뛰고 쉼');
+  assert.equal(t.retest('worker', 0), '실행 연결 테스트를 다시 시도함(1/3)');
+  assert.equal(t.replaceFailed('lead', '실패'), '총괄 에이전트를 새로 만들지 못함: 실패');
+  assert.equal(t.replaced('lead'), '총괄 에이전트를 새 에이전트로 바꾸고 인계 요약을 전달함');
+  assert.equal(t.loopErrorSkipped(4, '오류'), '대신 결정 처리 중 오류가 4번 이어져 이 항목을 건너뜀: 오류');
+  assert.equal(t.manualCheckNeeded('확인'), '사용자 확인 필요: 「확인」은(는) 사용자가 정한 확인 조건이라 총괄이 통과시키지 않음');
+  assert.equal(t.releaseCheckNeeded('GPU'), '반납 확인 필요: GPU — 공유 하드웨어가 비었는지는 총괄이 확인할 수 없어 사용자에게 남김');
+  assert.equal(t.reservationUseCheckNeeded('GPU'), '예약 사용 여부 확인 필요: GPU — 쓰고 있을 수 있는 예약이라 총괄이 회수하거나 사용 사실을 기록하지 않고 사용자에게 남김');
+  assert.equal(t.loopFormatFailed('총괄', true), '총괄 응답 형식을 3번 시도했지만 고치지 못해 이 목표를 건너뜀');
+  assert.equal(t.loopFormatFailed('리뷰', false), '리뷰 응답 형식을 3번 시도했지만 고치지 못해 이 항목을 사용자에게 남김');
+  assert.equal(t.loopDeliveryFailed('총괄', true), '총괄 전달 결과가 불확실 이 항목을 사용자에게 남김');
+  assert.equal(t.loopDeliveryFailed('총괄', false), '총괄 전달 결과가 보내지지 않아 이 항목을 사용자에게 남김');
+  assert.equal(t.accessNeeded('권한'), '필요한 권한: 권한 — 이 접근 없이 가능한 방법이 없어 건너뜀');
+  assert.equal(t.hardStopPointed('총괄', { source: 'fixed', id: 'secret' }), '총괄이 반드시 멈출 일이라고 지적해 적용하지 않음(고정 목록 secret)');
+  assert.equal(t.hardStopPointed('리뷰', { source: 'mustAsk', id: 2 }), '리뷰가 반드시 멈출 일이라고 지적해 적용하지 않음(사용자 지정 항목 2)');
+  assert.equal(t.applyFailed('이유'), '대신 결정을 적용하지 못해 항목을 열어 둠: 이유');
+  assert.equal(t.disagreementApplied(true, 'X로 처리함'), '리뷰와 의견이 갈렸습니다. 총괄 안을 따라 X로 처리함');
+  assert.equal(t.disagreementApplied(false, 'X로 처리함'), '리뷰와 의견이 갈렸습니다. 리뷰 대안을 따라 X로 처리함');
+  assert.equal(t.chosen('승인'), '「승인」 선택으로 처리함');
+  assert.equal(t.hardStop('외부로 내보내기', '이유', 'pre'), '반드시 멈출 일(외부로 내보내기): 이유 — 실행 전에 거절함');
+  assert.equal(t.hardStop('외부로 내보내기', '이유', 'post'), '반드시 멈출 일(외부로 내보내기): 이유 — 사후 감지, 이미 실행됐을 수 있음');
+  assert.equal(t.toolDenied(true, 'Bash', 'ls $X'), '경로를 확정할 수 없어 거절(Bash): ls $X');
+  assert.equal(t.toolDenied(false, 'Bash', 'ls'), '도구 요청을 허용하지 않음(Bash): ls');
+  assert.equal(t.offApplying('계획 승인', '적용 중'), '사용자가 방해금지를 끌 때 계획 승인 대신 결정이 적용 중 단계였습니다. 이미 적용됐을 수 있으니 결정 기록에서 확인하세요.');
+  assert.equal(t.offInterrupted('계획 승인', '리뷰 1차'), '사용자가 방해금지를 끄면서 중단: 계획 승인 대신 결정(리뷰 1차)');
+});

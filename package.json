@@ -1,0 +1,20 @@
+{
+  "name": "agent-roundtable",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "neureps",
+  "bugs": { "email": "support@neureps.com" },
+  "private": true,
+  "type": "module",
+  "description": "Keep coding agents from stalling, drifting, or faking \"done\" — supervised from outside the chat by local code.",
+  "engines": { "node": ">=24.19" },
+  "bin": { "roundtable": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "doctor": "node src/cli.js doctor",
+    "pretest": "node scripts/dev/public-state-keys.mjs --check",
+    "test": "ROUNDTABLE_LANG=ko ROUNDTABLE_TZ=Asia/Seoul RT_STRICT_TRANSITIONS=1 RT_STRICT_ROWS=1 node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "smoke": "node scripts/smoke.js"
+  }
+}

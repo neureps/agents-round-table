@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title data-i18n="common.appName">원탁의 AI</title><link
+  rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><meta name="theme-color" content="#f9f8f7"><meta
+  name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Roundtable"><meta
+  name="mobile-web-app-capable" content="yes"><link
+  rel="stylesheet"
+  href="./style.css"><link
+  rel="stylesheet"
+  href="./ui-layouts.css"><script defer src="./entry.js"></script></head>
+<body>
+<aside class="sidebar" id="sidebar"><a class="brand" href="#" aria-label="원탁의 AI (Agents of the Round Table)" data-i18n-attr="aria-label:common.brand">
+<span class="brandmark" aria-hidden="true">◉</span><span class="wordmark"><span class="wm-top"><span
+  class="wm-agents">Agents</span> <span class="wm-of">of the</span></span><span class="wm-main">Round Table</span></span></a><div
+  class="eyebrow" data-i18n="common.sidebar.eyebrow">내 로컬 워크스페이스</div><nav aria-label="주 메뉴" data-i18n-attr="aria-label:common.nav.label"><button class="nav active" aria-current="page" data-view="home" title="홈" data-i18n-attr="title:common.nav.home">⌂ <span data-i18n="common.nav.home">홈</span></button>
+<button class="nav" data-view="goals" title="프로젝트" data-i18n-attr="title:common.nav.projects">◈ <span data-i18n="common.nav.projects">프로젝트</span></button>
+<button class="nav" data-view="devices" title="참여 기기" data-i18n-attr="title:common.nav.devices">⬡ <span data-i18n="common.nav.devices">참여 기기</span></button><button class="nav" data-view="sessions" title="에이전트" data-i18n-attr="title:common.nav.agents">◎ <span data-i18n="common.nav.agents">에이전트</span></button>
+<button class="nav" data-view="settings" title="고급 설정" data-i18n-attr="title:common.nav.settings">⚙ <span data-i18n="common.nav.settings">고급 설정</span></button></nav><div
+  class="sidebar-foot"><span
+  class="dot"></span> <span data-i18n="common.sidebar.supervisor">로컬 실행 감독기</span><p data-i18n="common.sidebar.motto">진행은 코드로, 판단은 에이전트로.</p><small>v0.2</small></div></aside>
+<aside id="ide-explorer" class="ide-explorer" aria-label="프로젝트 탐색기" hidden data-i18n-attr="aria-label:page.explorer.label"></aside>
+<main><header class="topbar"><button id="menu-toggle" class="menu-toggle quiet" type="button" aria-label="메뉴 열기" data-i18n-attr="aria-label:common.menu.open" aria-expanded="false"
+  aria-controls="sidebar">☰</button><span id="breadcrumb"><span class="crumb-root" data-i18n="common.crumb.root">워크스페이스 / </span><span id="crumb-name" data-i18n="common.nav.home">홈</span></span>
+<div class="top-actions"><div id="layout-toggle" class="mode-toggle layout-toggle" role="group"
+  aria-label="화면 배치" data-i18n-attr="aria-label:common.layout.label"><button type="button" data-ui-layout="studio" aria-pressed="true" data-i18n="common.layout.studio">스튜디오</button><button type="button" data-ui-layout="ide"
+  aria-pressed="false">IDE</button></div><div id="language-toggle" class="mode-toggle language-toggle" role="group" lang="mul" aria-label="Language: English · 언어: 한국어"
+  title="화면 언어만 바뀝니다. 에이전트 답 언어는 프로젝트 관리에서 정합니다.&#10;This changes the screen language only. Set the language of agent replies in Manage project."><button type="button" data-language="ko" lang="ko" aria-label="한국어">한</button><button type="button" data-language="en" lang="en" aria-label="English">EN</button></div><button id="theme-toggle" type="button" class="quiet theme-toggle"
+  aria-label="다크 모드 전환" data-i18n-attr="aria-label:common.theme.toggle" data-i18n="common.theme.dark" aria-pressed="false">다크</button><span class="live"><span class="dot"></span><span
+  id="connection-status" data-i18n="common.connection.connecting">연결 중</span></span><button id="quiet-topbar" type="button" class="quiet" aria-pressed="false" data-i18n="common.quiet.button" hidden>방해금지</button><button id="quiet-history" type="button" class="quiet" aria-label="방해금지 기록 보기" title="방해금지 기록 보기" disabled hidden data-i18n-attr="aria-label:page.quietRecord.label;title:page.quietRecord.label"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM7 9h10M7 12h10M7 15h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="decision-bell" type="button" class="bell quiet" aria-haspopup="dialog" aria-expanded="false"
+    aria-controls="decision-sheet" aria-label="결정 0건" data-i18n-attr="aria-label:page.bell.none"><svg
+  viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.2 16.5a1 1 0 0 0 .9 1.5h13.8a1 1 0 0 0
+    .9-1.5L18 12.6V9a6 6 0 0 0-6-6zm-2.2 16a2.2 2.2 0 0 0 4.4 0z"
+  fill="currentColor"/></svg><span class="bell-badge" hidden></span></button></div></header>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<section id="login" class="login card" hidden><div class="eyebrow" data-i18n="common.login.eyebrow">원탁의 AI · 개인 워크스페이스</div><h1
+  id="login-title" data-i18n="page.login.title">로컬 화면에 연결하세요</h1><p id="login-message" data-i18n="page.login.message">서버 터미널의
+  로그인 링크를 열거나 아래 명령으로 새 링크를 만드세요.</p><pre id="login-command">node src/cli.js open</pre><div id="login-box"></div><p id="login-actions" class="login-actions"
+  hidden><button id="reload-page" type="button" class="primary" data-i18n="page.login.reload">새로 고침</button> <a id="https-link" href="#" hidden data-i18n="page.login.https">https 주소로 열기</a></p></section>
+<div id="workspace" hidden>
+<div id="lifecycle-notice" class="lifecycle-notice" hidden><span class="work-status-message" aria-live="polite" aria-atomic="true"><strong data-work-status-label></strong><span data-work-status-text></span></span><button type="button" data-work-status-decision hidden data-i18n="page.status.openDecisions">결정함 보기</button></div>
+<section id="view-home" class="view"><div class="page-head"><div><div class="eyebrow" data-i18n="home.eyebrow">오늘</div><h1 data-i18n="home.title">홈</h1><p data-i18n="home.subtitle">일을 시작하거나, 진행 중인 작업을 이어서 확인하세요.</p></div></div>
+<div id="home-banner"></div><div id="home-start"></div>
+<div id="home-runs" class="home-work-list"></div>
+<section id="home-quick" class="card home-quick" hidden><h2 data-i18n="home.quick.title">어떤 일을 진행할까요?</h2><textarea id="home-quick-text" rows="3" maxlength="16000" aria-label="목표" data-i18n-attr="aria-label:home.quick.label;placeholder:home.quick.placeholder"
+  placeholder="하고 싶은 일을 적거나 아래에 백로그 파일을 첨부하세요"></textarea><p class="hint" data-i18n="home.quick.hint">짧은 문장이나 백로그 하나로 시작하세요. 목표와 다음 단계를 함께 정합니다.</p>
+<details class="advanced-fold" data-adv="home-attach"><summary data-i18n="home.quick.attach">백로그·참고 자료 첨부</summary><div data-home-attach="home"></div></details>
+<p id="home-quick-status" class="hint"
+  role="status"></p><button id="home-quick-start" class="primary full"
+  type="button" data-i18n="home.quick.start" disabled>총괄 선택하고 시작 준비</button></section>
+<div id="home-recent"></div><p id="home-ready" class="hint"></p><div id="home-link"></div>
+<div id="home-timetable"></div></section>
+<section id="view-goals" class="view" hidden><div class="page-head work-head"><div><div class="eyebrow" data-i18n="page.work.eyebrow">내 작업</div><div class="title-row">
+<h1 id="project-heading" data-i18n="page.project.title">프로젝트</h1><details id="project-management" class="advanced-fold project-menu" hidden><summary data-i18n="page.project.manage">프로젝트 관리</summary><div class="project-management-actions">
+<button id="change-roles" class="quiet" hidden data-i18n="page.project.roles">역할 바꾸기</button><button id="open-activity" data-open-activity class="quiet" hidden data-i18n="page.project.activity">현황 보기</button>
+<button id="rename-project" class="quiet" hidden data-i18n="page.project.rename">제목 고치기</button><button id="project-language" class="quiet" hidden></button><button id="stop-project" class="quiet" hidden data-i18n="page.project.stop">중지</button>
+<button id="delete-project" class="quiet danger" hidden data-i18n="page.project.delete">프로젝트 삭제</button><button id="new-goal" class="primary" hidden data-i18n="page.project.newGoal">＋ 새 목표</button></div><p id="project-delete-reason" class="hint" role="status" hidden></p></details><div id="session-boxes" class="session-boxes" role="list" aria-label="이 프로젝트의 에이전트 연결 상태" hidden data-i18n-attr="aria-label:page.project.agentLinks"></div></div>
+<form id="rename-form" class="title-edit" hidden><input id="rename-input" maxlength="120" aria-label="프로젝트 제목" autocomplete="off" data-i18n-attr="aria-label:page.project.nameInput">
+<button type="submit" class="primary" data-i18n="page.button.save">저장</button><button type="button" id="rename-cancel" class="quiet" data-i18n="page.button.cancelRename">취소</button></form>
+<div id="project-status" class="project-status" role="status" hidden></div><div id="project-quiet-mode" class="project-quiet-mode" hidden></div></div>
+<button id="back-projects" class="quiet" hidden data-i18n="page.project.back">← 작업 목록</button><button id="new-project" class="primary" data-i18n="page.project.add">＋ 프로젝트 등록</button>
+<button id="pause-project" class="quiet" hidden data-i18n="page.project.pause">일시정지</button><button id="resume-project" class="primary" hidden data-i18n="page.project.resume">재개</button></div>
+<div id="roundtable-seats" class="roundtable-seats" hidden></div>
+<div class="node-filter" id="node-filter-section"><label><span data-i18n="page.project.deviceFilter">표시 기기</span><select id="node-filter"><option value="all" data-i18n="page.project.allDevices">전체 기기</option><option value="local" data-i18n="page.project.thisDevice">이 기기</option></select></label><span class="hint" data-i18n="page.project.readOnlyNote">참여 기기의 목표는 읽기 전용입니다.</span></div>
+<div id="project-list"></div>
+<div class="project-workspace-split">
+<div class="project-main-col">
+<section id="project-chat-panel" class="card project-chat-panel" hidden aria-label="실시간 통합 대화" data-i18n-attr="aria-label:page.project.chat"></section>
+<div id="run-detail" hidden></div>
+</div>
+<div class="project-side-col">
+<div id="work-summary" role="region" aria-label="작업 요약" tabindex="-1" data-i18n-attr="aria-label:page.project.summary"></div><div id="continuation-card"></div><div id="intake-card"></div>
+<section id="project-pause" class="card pause-panel" role="status"
+  hidden></section><div id="role-change-panel" hidden></div>
+<details id="work-details" class="advanced-fold" data-adv="work-details" hidden><summary data-i18n="page.project.details">자세히 보기 · 사양·에이전트·접근·기록</summary><div id="live-card"></div><div id="spec-card"></div><div id="access-card" hidden></div><div id="relay-consent-card" hidden></div><details
+  id="advanced-journal" class="advanced-fold" data-adv="journal" hidden><summary data-i18n="page.journal.fold">고급 설정 · 인계 메모</summary><section
+  id="project-journal" class="card" hidden><div
+  class="section-title"><div><h2 data-i18n="page.journal.title">저널</h2><p class="hint"><span data-i18n="page.journal.hintBefore">현재 진행 상황과 최신 인계 내용 · 상태 변경 시 자동 갱신 · 지금 무슨 일이 있는지는</span>
+  <button type="button" class="link-button" data-open-activity data-i18n="page.journal.hintActivity">현황창</button><span data-i18n="page.journal.hintAfter">에서 봅니다</span></p></div><button id="new-journal" data-i18n="page.journal.edit">인계 메모 편집</button></div><textarea
+  id="journal-current" rows="15" readonly aria-label="프로젝트 최신 저널" data-i18n-attr="aria-label:page.journal.current"></textarea><p id="journal-storage" class="hint"></p></section></details><div id="goal-summary"
+  class="summary"></div></details><details id="work-goals" class="advanced-fold" data-adv="work-goals"><summary id="work-goals-label" data-i18n="page.project.goals">목표별 진행</summary><div id="goal-list"></div></details>
+</div>
+</div>
+</section>
+<section id="view-intake" class="view" hidden><div id="intake-page"></div></section>
+<section id="view-activity" class="view" hidden><div id="activity-page"></div></section>
+<section id="view-create" class="view" hidden><div class="page-head"><div><div class="eyebrow" data-i18n="page.create.eyebrow">새 목표</div><h1 data-i18n="page.create.title">무엇을 할까요?</h1><p data-i18n="page.create.subtitle">목표를 한 문장으로 적고 시작하세요. 나머지는
+  기본값이 정하고, 바꾸고 싶을 때만 버튼으로 고릅니다.</p></div><button data-view="goals" class="quiet" data-i18n="page.create.goalList">목표 목록</button></div>
+<section id="quick-goal" class="card quick-goal"><div id="quick-spec"></div><label for="quick-text" data-i18n="page.create.goal">목표</label>
+<textarea id="quick-text" rows="4" maxlength="16000"
+  placeholder="예: 로그인 화면의 오류 문구를 고쳐 주세요" data-i18n-attr="placeholder:page.create.goalExample"></textarea><div id="quick-recent" class="quick-recent" hidden></div><div id="quick-options"></div>
+<label id="quick-command-field" hidden><span data-i18n="page.create.command">테스트 명령(한 줄, 셸 없이 실행)</span><input id="quick-command" placeholder="예: npm test" autocomplete="off" data-i18n-attr="placeholder:page.create.commandExample"></label>
+<div id="quick-plan" class="quick-plan" role="status" aria-live="polite"></div><div id="quick-access"></div>
+<p id="quick-status" class="hint" role="status"></p><button id="quick-start" class="primary full" type="button" disabled data-i18n="page.create.start">시작</button>
+<p class="hint" data-i18n="page.create.usageNote">시작하면 선택한 에이전트의 모델 사용량이 발생합니다. 처음 쓰는 에이전트는 첫 작업 전에 연결을 한 번 확인합니다.</p></section>
+<details id="goal-detail" class="advanced-fold" data-adv="goal-detail"><summary data-i18n="page.detail.fold">고급 설정 · 상세 목표 만들기</summary>
+<form id="goal-form" class="general-mode"><label class="task-mode-label"><span data-i18n="page.detail.mode">작업 방식</span><select id="work-mode"><option value="general" data-i18n="page.detail.modeSolo">혼자 진행</option><option
+  value="collaboration" data-i18n="page.detail.modeShared">역할 나눠 진행</option></select></label><div class="form-layout"><div><section class="card"><label><span data-i18n="page.detail.name">작업 이름</span><input id="goal" required maxlength="120"
+  placeholder="어떤 작업인가요?" data-i18n-attr="placeholder:page.detail.nameHint"></label><label><span id="task-agent-label" data-i18n="page.detail.agent">담당 에이전트</span><select id="existing-session" required><option value="" data-i18n="page.detail.agentSelect">담당 에이전트
+  선택</option></select></label><label><span data-i18n="page.detail.description">할 일 세부 설명</span><textarea id="task-description" rows="6" required maxlength="16000"
+  placeholder="에이전트가 수행할 내용과 원하는 결과를 적으세요." data-i18n-attr="placeholder:page.detail.descriptionHint"></textarea></label><input id="cwd" type="hidden"><p id="task-working-folder" class="hint" data-i18n="page.detail.folder">선택한 에이전트의 작업 폴더에서
+  수행합니다.</p><p id="task-resource-status" class="hint" data-i18n="page.detail.resource">하드웨어 예약은 담당 에이전트가 계획합니다. 수동 시간표 입력은 필요하지 않습니다.</p></section><section class="card" data-collaboration
+  hidden><div class="section-title"><span class="step">02</span><h2 data-i18n="page.detail.criteria">완료 조건</h2></div><p class="hint" data-i18n="page.detail.criteriaHint">감독기는 저장한 조건과 검증 기록으로만 통과 여부를 판정합니다.</p><div
+  id="criteria-editor"></div><button type="button" id="add-criterion" class="quiet" data-i18n="page.detail.addCriterion">＋ 조건 추가</button></section>
+<section class="card" data-collaboration hidden><h2 data-i18n="page.team.title">협업 역할 분담</h2><p class="hint" data-i18n="page.team.hint">선택한 총괄이 작업을 관리합니다. 실행과 외부 리뷰를 선택하면 같은 목표에 분담합니다.</p><label><span data-i18n="page.team.worker">실행
+  (선택)</span><select id="worker-session"><option value="" data-i18n="page.team.workerSelf">총괄이 직접 수행</option></select></label><p class="hint" data-i18n="page.team.workerHint">선택한 기존 앱 ID로만 작업을 전달합니다.</p><button type="button"
+  data-view="sessions" data-i18n="page.team.createAgent">에이전트 만들러 가기 →</button></section><section class="card" data-collaboration hidden><label class="check-label"><input type="checkbox"
+  id="reviewer-enabled"> <span data-i18n="page.team.reviewEnable">외부 리뷰 추가</span></label><div id="reviewer-fields" hidden><div><label><span data-i18n="page.team.reviewer">리뷰</span><select id="reviewer-session"><option value="" data-i18n="page.team.reviewerSelect">리뷰를
+  선택하세요</option></select></label></div><label><span data-i18n="page.team.reviewWhen">검토 시점</span><select id="review-policy"><option value="completion" data-i18n="page.team.reviewCompletion">완료 후보 때</option><option value="failure" data-i18n="page.team.reviewFailure">검증 실패
+  때</option><option value="checkpoint" data-i18n="page.team.reviewCheckpoint">매 회차 결과 때</option></select></label><p class="hint" data-i18n="page.team.reviewHint">리뷰는 추가 모델 사용량이 발생합니다. 목표와 권한은 설정한 범위로
+  유지됩니다.</p></div></section><section class="card"><button class="primary full" type="submit" data-i18n="page.detail.submit">등록 내용 확인 →</button><p class="hint" data-i18n="page.detail.submitHint">등록은 작업을 보내지 않습니다. 에이전트 예약 계획과
+  실행은 시작 단계에서 구분합니다.</p></section></div><aside class="options" data-collaboration hidden><section class="card"><label class="check-label"><input type="checkbox"
+  id="delegate-decisions"> <span data-i18n="page.detail.delegate">이 목표의 결정을 총괄에 위임</span></label><p class="hint" data-i18n="page.detail.delegateHint">기본은 사용자 결정입니다. 위임하면 총괄이 리뷰 근거를 확인하고 이 목표 범위 안에서 승인·수정 요청을 결정합니다. 범위 밖 결정은 다시
+  알립니다.</p></section><details class="advanced-fold" data-adv="create-limits"><summary data-i18n="page.limits.fold">고급 설정 · 실행 한도와 리마인드</summary><section class="card"><div
+  class="eyebrow" data-i18n="page.limits.eyebrow">실행 관리</div><h2 data-i18n="page.limits.title">실행
+  한도</h2><label><span data-i18n="page.limits.iterations">최대 반복</span><input id="iterations" type="number" value="10" min="1" max="100" required></label><label><span data-i18n="page.limits.minutes">최대 시간 (분)</span><input id="minutes" type="number"
+  value="60" min="1" max="1440" required></label><p class="hint" data-i18n="page.limits.minutesHint">일시정지·프로그램 정지 시간은 제외하고, 시간표·사용자 결정 대기는 포함합니다.</p>
+  <label><span data-i18n="page.limits.noProgress">연속 진척 없음 상한</span><input id="no-progress" type="number" value="2" min="1" max="20" required></label><label
+  class="check-label"><input type="checkbox" id="auto-continue" checked> <span data-i18n="page.limits.autoContinue">검증 실패 시 자동 후속 실행</span></label><hr><label class="check-label"><input type="checkbox"
+  id="nudge-enabled"> <span data-i18n="page.limits.nudge">유휴 상태에서 목표 리마인드</span></label><div id="nudge-fields" hidden><label><span data-i18n="page.limits.nudgeMode">모드</span><select
+  id="nudge-mode"><option value="idle" data-i18n="page.limits.nudgeIdle">정체 시</option><option value="periodic" data-i18n="page.limits.nudgePeriodic">주기 리마인드</option></select></label><label><span data-i18n="page.limits.nudgeInterval">주기 (분)</span><input id="nudge-interval"
+  type="number" value="15" min="1" max="1440"></label><label><span data-i18n="page.limits.nudgeMax">최대 발송</span><input id="nudge-max" type="number" value="3" min="1" max="30"></label><label><span data-i18n="page.limits.nudgeExpiry">유효 시간 (분)</span><input
+  id="nudge-expiry" type="number" value="120" min="1" max="10080"></label></div><p class="hint" data-i18n="page.limits.nudgeHint">작업 중·확인 대기·불확실한 전달·종료 상태에서 추가 요청을 보내지 않습니다.</p><p
+  class="hint" data-i18n="page.limits.modelHint">목표 저장과 화면 조회는 모델을 호출하지 않습니다. 시작하면 선택한 총괄 에이전트에 요청을 전달합니다.</p></section></details></aside></div></form></details></section>
+<section id="view-sessions" class="view" hidden>
+<div class="page-head"><div><div class="eyebrow" data-i18n="page.agents.eyebrow">내 에이전트</div><h1 data-i18n="page.agents.title">에이전트</h1><p data-i18n="page.agents.subtitle">등록된 에이전트의 상태를 확인하고, 선택해서 관리하세요.</p></div></div>
+<section class="card" id="detect-card"><div class="section-title"><h2 data-i18n="page.agents.available">사용 가능한 에이전트</h2><button id="refresh-detect" class="quiet" data-i18n="page.agents.recheck">다시 확인</button></div><p
+  class="hint" data-i18n="page.agents.availableHint">설치된 CLI를 모델 호출 없이 확인합니다. 만들 때도 모델을 부르지 않고, 연결은 첫 목표를 시작할 때 확인합니다.</p><div id="detect-list"></div></section>
+<section class="card"><div class="section-title"><h2 data-i18n="page.agents.created">만든 에이전트</h2><button id="new-session" class="primary" data-i18n="page.agents.new">＋ 새 에이전트</button></div><p class="hint" data-i18n="page.agents.createdHint">원탁의 AI 관리
+  에이전트와 공급자 앱 연결을 구분해 표시합니다.</p></section><div id="session-list" class="agent-list"></div>
+<button type="button" class="quiet" id="session-archived-toggle" hidden></button>
+<section id="agent-detail" hidden><button id="agent-detail-back" type="button" class="quiet" data-i18n="page.agents.back">← 에이전트 목록</button>
+<div id="session-detail-card"></div><section class="card"><h3 data-i18n="page.agents.removeTitle">원탁 등록 삭제</h3>
+<p class="hint" data-i18n="page.agents.removeHint">공급자 원본 대화·작업 폴더·파일과 완료 기록은 보존합니다.</p><div id="session-delete-reasons" role="status"></div>
+<button type="button" class="quiet danger" id="session-delete-open" disabled data-i18n="page.agents.remove">에이전트 등록 삭제</button></section></section>
+<details class="advanced-fold" data-adv="sessions"><summary data-i18n="page.agents.advancedFold">고급 설정 · 상세 생성과 진단</summary><div id="app-connections" class="connection-grid"><section class="card" data-i18n="page.agents.appChecking">앱 연결을 확인하고 있습니다…</section></div>
+
+<button id="refresh-connections" data-i18n="page.agents.appRecheck">연결 다시 확인</button>
+<section class="card"><h2 data-i18n="page.connect.title">새 자동 실행 CLI 에이전트</h2><p data-i18n="page.connect.hint">기존 채팅에 연결하지 않고, 선택한 폴더에 이 프로그램 전용 에이전트를 만듭니다.</p>
+<form id="connect-form"><label><span data-i18n="page.connect.provider">연결할 공급자</span><select id="connect-provider"><option value="codex">Codex</option><option value="claude">Claude
+  Code</option><option value="antigravity" disabled data-i18n="page.connect.antigravity">Antigravity (실험 기능 · 지금은 꺼져 있음)</option></select></label>
+<label><span data-i18n="page.connect.folder">연결 작업 폴더</span><div class="input-action"><input id="connect-cwd" required placeholder="실제 작업 폴더" data-i18n-attr="placeholder:page.connect.folderHint"><button type="button"
+  data-browse="#connect-cwd" data-i18n="page.connect.browse">찾아보기</button></div></label>
+<details class="advanced-fold" data-adv="connect"><summary data-i18n="page.connect.advancedFold">고급 설정 · 인증 방식과 허용 범위</summary><label><span data-i18n="page.connect.auth">연결 인증 방식</span><select id="connect-auth"><option
+  value="subscription" data-i18n="page.connect.authSubscription">구독 로그인 ·
+  기본</option><option value="api" data-i18n="page.connect.authApi">API · 명시적 선택</option></select></label><label><span data-i18n="page.connect.access">연결 에이전트 허용 범위</span><select id="connect-mode"><option value="read-only" data-i18n="page.connect.accessRead">읽기
+  전용</option><option value="workspace-write" data-i18n="page.connect.accessWrite">프로젝트 파일 수정 허용</option></select></label></details>
+<button type="submit" id="diagnose-connection" data-i18n="page.connect.diagnose">① 준비 상태 검사 · 모델 호출 없음</button>
+<div id="connection-diagnosis" class="connection-diagnosis" hidden></div>
+<p class="hint" data-i18n="page.connect.testHint">② 연결 테스트는 새 에이전트 응답과 같은 UUID 재개를 확인하는 짧은 요청 2회를 보냅니다. 모델 사용량이 발생합니다. 파일 변경·도구 사용을 요청하지 않습니다.</p>
+<button type="button" id="create-tested-session" class="primary" disabled data-i18n="page.connect.createTested">② 새 에이전트 생성하고 연결 테스트</button></form></section>
+<details id="manual-connection" class="card"><summary data-i18n="page.manual.fold">고급: 기존 앱 / CLI 채팅 수동 연결</summary>
+<p data-i18n="page.manual.hint">이미 열린 채팅을 꼭 사용할 때만 선택하세요. 등록 안내를 만든 것만으로 연결되지 않습니다. 자동 수신·깨우기는 지원하지 않으며 매 작업을 직접 읽고 회신해야 합니다.</p>
+<p data-i18n="page.manual.uuidHint">세션 UUID를 모르거나 자동 실행을 원하면 위의 새 자동 실행 CLI 에이전트를 사용하세요.</p>
+<form id="mailbox-form"><div class="two-col"><label><span data-i18n="page.manual.provider">기존 채팅 공급자</span><select id="mailbox-provider"><option value="codex">Codex</option><option value="claude">Claude
+  Code</option></select></label><label><span data-i18n="page.manual.folder">기존 채팅 작업 폴더</span><input id="mailbox-cwd" required></label></div><label><span data-i18n="page.manual.interface">기존 채팅
+  종류</span><select id="mailbox-interface"><option value="cli" data-i18n="page.manual.interfaceCli">CLI · 수동 연결</option><option value="app" data-i18n="page.manual.interfaceApp">앱 · 수동 연결</option></select></label><button type="submit" data-i18n="page.manual.createGuide">수동 등록 안내
+  만들기</button></form>
+<section id="registration-info" class="registration-guide" hidden><h3 data-i18n="page.register.title">기존 채팅에서 등록하기</h3><p id="registration-target"></p><p id="registration-status"
+  role="status"></p>
+<ol><li><span data-i18n="page.register.openBefore">연결하려는 기존 앱 또는 CLI의</span> <strong data-i18n="page.register.openTarget">채팅 입력칸</strong><span data-i18n="page.register.openAfter">을 여세요.</span></li><li><span data-i18n="page.register.copyBefore">아래</span> <strong data-i18n="page.register.copyTarget">등록 안내 복사</strong><span data-i18n="page.register.copyAfter">를 누르고 그 입력칸에 붙여넣어 보내세요.</span></li><li><span data-i18n="page.register.successBefore">해당 에이전트가 실제 UUID를 확인해 등록하면 이
+  화면에</span> <strong data-i18n="page.register.successTarget">등록 성공</strong><span data-i18n="page.register.successAfter">이 표시됩니다.</span></li></ol>
+<p class="hint" data-i18n="page.register.uuidHint">UUID를 알 수 없으면 등록하지 않습니다. 임의 UUID를 만들지 말고 새 자동 실행 에이전트를 사용하세요.</p>
+<button type="button" id="copy-registration" data-i18n="page.register.copy">등록 안내 복사</button><button type="button" data-view="sessions" id="go-managed" data-i18n="page.register.useManaged">새 자동 실행 에이전트 사용</button>
+<details><summary data-i18n="page.register.showGuide">복사할 안내 보기</summary><pre id="registration-prompt"></pre></details>
+<p class="hint" data-i18n="page.register.afterHint">등록 후 목표를 만들고, 해당 채팅에 작업 읽기 안내를 붙여넣어 직접 실행합니다. 등록 성공은 자동 수신 지원을 뜻하지 않습니다.</p></section>
+<div class="section-title"><h3 data-i18n="page.discovery.title">기존 CLI 후보 조회</h3><button type="button" id="refresh-discovery" data-i18n="page.discovery.run">후보 조회</button></div><div id="discovery" hidden></div>
+</details></details>
+</section>
+<section id="view-settings" class="view" hidden><div class="page-head"><div><div class="eyebrow" data-i18n="page.settings.eyebrow">모델 호출 없음</div><h1 data-i18n="common.settings.title">고급 설정</h1><p data-i18n="page.settings.subtitle">설치와 능력 조회는 모델 사용량 없이
+  수행합니다.</p></div><button id="probe" data-i18n="page.settings.recheck">다시 검사</button></div>
+<section class="card" id="language-card"><h2 data-i18n="settings.language.title">화면 언어</h2><label><span data-i18n="settings.language.label">언어</span><select id="language-choice"><option value="auto" data-i18n="settings.language.auto">브라우저 언어 따르기</option><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select></label><p class="hint" data-i18n="settings.language.hint">이 브라우저에만 저장합니다. 에이전트가 답하는 언어는 프로젝트마다 따로 정합니다.</p></section>
+<section class="card" id="program-card"><h2 data-i18n="page.settings.exitTitle">프로그램 종료</h2><p class="hint" data-i18n="page.settings.exitHint">이 기기에서만 쓸 수 있습니다. 실행 중인 작업은 저장한 뒤 끝납니다.</p>
+<button id="program-exit" class="quiet" hidden data-i18n="page.settings.exit">프로그램 종료</button></section>
+<section class="card" id="push-card"><h2 data-i18n="page.settings.notifications">알림</h2><div id="push-body"><p class="hint" data-i18n="page.settings.notificationsLoading">상태를 읽는 중입니다.</p></div></section>
+<section class="card" id="maintenance-card" hidden><h2 data-i18n="page.settings.maintenance">업데이트와 로그</h2><div id="maintenance-body"></div></section>
+<section class="card" id="cloudflare-access-card" hidden><h2>Cloudflare Access</h2><div id="access-body"></div></section>
+<section class="card" id="external-access"><h2 data-i18n="page.settings.external">외부 접속</h2><div id="external-body"><p class="hint" data-i18n="page.settings.externalLoading">상태를
+  불러오는 중…</p></div></section><div id="adapter-list"></div><section class="card" id="support-card"><h2 data-i18n="page.support.title">지원과 검증 범위</h2>
+  <p data-i18n="page.support.agents">새 에이전트는 에이전트 화면에서 만들고 기본은 CLI 에이전트입니다(Claude Code · Codex CLI). 이미 열린 채팅을 꼭 쓸 때만 Codex 앱 연결이나
+    Claude 앱 연결(Remote Control, Python 3 필요)을 고르세요.</p>
+  <p data-i18n="page.support.versions">확인한 버전: Claude Code 2.1.303, Codex CLI 0.155.1(macOS·WSL). Antigravity(agy)는 실험 기능이며 지금은 꺼져 있습니다(Google이 외부 도구에서 쓴 계정을 정지한 사례가 있습니다). Gemini CLI 연결은 더 이상 새로 만들 수 없습니다. 네이티브 Windows의 Claude 실행은 지원하지 않습니다.</p>
+  <details class="advanced-fold" data-adv="support-public"><summary data-i18n="page.support.publicFold">공개 주소(휴대폰)에서 되는 것과 안 되는 것</summary>
+    <p data-i18n="page.support.publicYes">되는 것: 결정함 답, 접수(문장으로 시작·총괄과 목록의 폴더 고르기), 역할 바꾸기, 접근 허용·거부·철회·추가, Claude 실행 승인(이번만·항상),
+      목표·프로젝트 중지와 지우기, 모델과 파일 수정 허용 바꾸기.</p>
+    <p data-i18n="page.support.publicNo">안 되는 것(이 기기 앞에서만): 작업 폴더 경로 입력과 찾기, 터미널에서 열기, 외부 접속·Access 설정, 서버 종료, 리스너·인증서·주관 기기 설정, 합류 서버 설정.</p>
+    <p data-i18n="page.support.publicAccess">공개 주소는 Cloudflare Access(Google 로그인)가 켜져 있으면 그것으로만 들어옵니다. 로그인한 본인 전용이라 작업 내용 글은 그대로 보이고 경로·id만 줄여 보입니다.</p></details>
+  <details class="advanced-fold" data-adv="support-checked"><summary data-i18n="page.support.checkedFold">실기기에서 확인한 것과 아직 확인하지 않은 것</summary>
+    <p><span data-i18n="page.support.checkedBefore">확인함: macOS·WSL의 CLI 에이전트 새로 만들기·재개·목표와 리뷰, 기기 합류·시간표,</span> <code data-i18n="page.support.checkedAlias">ssh -- 별칭</code> <span data-i18n="page.support.checkedAfter">실행(Claude·Codex).
+      Cloudflare Access 로그인은 자동 시험으로 확인했고 실제 Cloudflare 환경에서는 확인하지 않았습니다.</span></p>
+    <p data-i18n="page.support.unchecked">알려진 한계: git 저장소가 아닌 폴더의 Codex CLI와 Antigravity CLI 등 일부 조합은 충분히 확인하지 않았습니다.</p></details>
+  <p data-i18n="page.support.noModel">대시보드·상태 조회·타이머·수신 확인은 모델 호출 0회입니다. 모델 실행 횟수와 공급자가 제공하는 usage는 작업 기록에 표시합니다.</p></section></section>
+<section id="view-timetable" class="view" hidden><div class="page-head"><div><div class="eyebrow" data-i18n="page.timetable.eyebrow">공유 하드웨어</div>
+<h1 data-i18n="page.timetable.title">시간표</h1><p data-i18n="page.timetable.subtitle">시간표는 약속입니다. 프로그램이 강제하지 않습니다.</p></div>
+<div class="actions"><button data-view="home" class="quiet" data-i18n="page.timetable.home">← 홈</button>
+<button data-range="today" class="quiet" data-i18n="page.timetable.today">오늘</button><button data-range="week"
+  class="quiet" data-i18n="page.timetable.week">7일</button></div></div><p id="timetable-role" class="hint" role="status"></p><div id="timetable-now"></div>
+<details id="timetable-detail" class="advanced-fold" data-adv="timetable-detail"><summary data-i18n="page.timetable.detail">자세한 시간표</summary>
+<p id="timetable-notice" class="hint"></p><section id="block-form-card" class="card" hidden><h2 data-i18n="page.timetable.blockTitle">수동 예약
+  등록</h2><p class="hint" data-i18n="page.timetable.blockHint">사람이 직접 쓰는 구간입니다. 시간은 이 브라우저의 시간대이며 시작은 지금 이후여야 합니다. 이 구간과 겹치는 에이전트 예약은 구간이 끝날 때까지 대기합니다.</p><form id="block-form"><div
+  class="two-col"><label><span data-i18n="page.timetable.resource">공유 하드웨어</span><select id="block-resource" required></select></label><label><span data-i18n="page.timetable.purpose">용도</span><input id="block-purpose" required maxlength="500"
+  placeholder="예: 모델 학습" data-i18n-attr="placeholder:page.timetable.purposeExample"></label></div><div class="two-col"><label><span data-i18n="page.timetable.start">시작 (내 시간대)</span><input id="block-start" type="datetime-local" required></label><label><span data-i18n="page.timetable.end">종료 (내 시간대)</span><input
+  id="block-end" type="datetime-local" required></label></div><p id="block-status" class="hint" role="status"></p><button class="primary" type="submit" data-i18n="page.timetable.add">시간표에
+  등록</button></form></section><div id="timetable-body"></div></details>
+<details id="advanced-timetable" class="advanced-fold" data-adv="timetable" hidden><summary data-i18n="page.timetable.settingsFold">고급 설정
+  · 시간표 설정</summary><section id="timetable-settings" class="card" hidden><h2 data-i18n="page.timetable.settingsTitle">시간표 설정</h2><p class="hint" data-i18n="page.timetable.settingsHint">관측된 GPU 사용이
+  시간표에 없는 시간에 아래 값을 넘으면 경고만 표시합니다. 막지 않습니다.</p><form id="timetable-settings-form" class="two-col"><label><span data-i18n="page.timetable.memory">GPU 메모리 사용 (GiB)</span><input id="setting-memory"
+  type="number" min="0" step="0.5" required></label><label><span data-i18n="page.timetable.utilization">이용률 (%)</span><input id="setting-utilization" type="number" min="0" max="100" required></label><label><span data-i18n="page.timetable.late">시작 시한
+  (분): 허가 뒤 이 시간 안에 시작이 없으면 취소</span><input id="setting-late" type="number" min="1" step="1" required></label><label><span data-i18n="page.timetable.confirmWait">확인 회신 대기 (분)</span><input id="setting-confirm"
+  type="number" min="1" step="1" required></label><label><span data-i18n="page.timetable.askLimit">확인 질의 상한 (회)</span><input id="setting-asks" type="number" min="1" max="10" required></label><label><span data-i18n="page.timetable.askGap">확인 질의 간격
+  (분)</span><input id="setting-gap" type="number" min="1" step="1" required></label><div><button type="submit" data-i18n="page.button.save">저장</button> <button type="button" class="quiet"
+  data-baseline-reset data-i18n="page.timetable.baselineReset">지금 값으로 재설정</button></div></form></section></details></section>
+<section id="view-devices" class="view" hidden><div class="page-head"><div><div class="eyebrow" data-i18n="page.devices.eyebrow">참여</div><h1 data-i18n="page.devices.title">참여 기기</h1>
+<p id="devices-lead" data-i18n="page.devices.lead">참가는 참여 기기에서 시작하고 승인은 주관 기기에서 합니다.
+  합류하면서 공유한 하드웨어가 시간표에 올라갑니다.</p></div></div><section id="devices-choice" class="card" hidden></section>
+<section id="devices-identity" class="card"><h2 data-i18n="page.devices.thisTitle">이 기기</h2><div id="node-identity"></div><form id="node-name-form"
+  class="input-action"><input id="node-name" aria-label="이 기기 이름" placeholder="Mac 또는 WSL" required data-i18n-attr="aria-label:page.devices.nameLabel;placeholder:page.devices.nameExample"><button data-i18n="page.devices.nameSave">이름 저장</button></form><p class="hint" data-i18n="page.devices.localHint">관리 화면은
+  127.0.0.1에만 열립니다. LAN 관측 연결에는 상태 공유 전용 권한을 사용합니다.</p></section>
+<div id="devices-stack"><details id="devices-client-wrap" class="advanced-fold"><summary data-i18n="page.devices.manualFold">고급: 다른 주관 기기에 수동 합류</summary><div id="devices-client"></div></details><div
+  id="devices-host"></div></div>
+<section id="devices-reservations" class="card"><h2 data-i18n="page.hardware.title">하드웨어와 에이전트 예약</h2>
+<p data-i18n="page.hardware.hint">에이전트가 필요한 하드웨어를 예약해 차례로 씁니다.</p><div id="hardware-inventory"></div><h3 data-i18n="page.hardware.current">현재 예약</h3><div id="resource-reservations"></div>
+<details class="advanced-fold" data-adv="resource-host"><summary data-i18n="page.hardware.hostFold">고급 설정 · 예약 주관 기기 설정</summary>
+<form id="resource-host-form"><label class="check-label"><input id="resource-enabled" type="checkbox"> <span data-i18n="page.hardware.hostEnable">이 기기를 주관 기기로 사용</span></label><label
+  data-tier="collab"><span data-i18n="page.hardware.hostNode">예약을
+  관리할 기기</span><select id="resource-host-node"></select></label><button id="save-resource-host" data-i18n="page.hardware.hostSave">주관 기기 설정 저장</button></form><p id="resource-host-status" class="hint"
+    role="status"></p></details>
+<details class="advanced-fold" data-adv="reservation-notes"><summary data-i18n="page.hardware.notesFold">예약에 대한 자세한 설명</summary><p class="hint" data-i18n="page.hardware.notes">에이전트가 작업에 필요한 하드웨어와 예상 시간을
+  계획합니다. 충돌한 작업은 실제 종료 확인 뒤 차례로 시작합니다. 현재 관리되는 에이전트 요청과 검증 단계에 예약을 적용합니다. GPU·별도 학습 작업은 실제 종료를 확인하는 실행 연결이
+  필요합니다. 예약과 허가는 실행 권한이 아닙니다. 다른 기기에서 실행하라는 허가도 아닙니다.</p></details></section>
+<details class="card advanced-fold" data-adv="observation" id="advanced-observation"><summary data-i18n="page.observe.fold">고급: 관측만 수동 연결</summary><p
+  class="hint" data-i18n="page.observe.hint">참가 승인은 관측 연결까지 자동으로 설정합니다. 합류하지
+  않고 프로젝트 상태만 읽기 전용으로 주고받을 때만 아래를 쓰세요.</p><p class="hint" id="network-paths"></p><div id="peer-list"></div><section class="card"><h3 data-i18n="page.observe.listenTitle">이 기기에 상태 전용 TLS 연결
+  열기</h3><p data-i18n="page.observe.listenHint">사용자가 준비한 TLS 인증서와 키 파일을 지정하세요. 상대가 연결하면 양쪽의 선택한 프로젝트 상태를 교환합니다. 명시적으로 켜면 재시작 후에도 같은 설정을 복원합니다.</p><form id="peer-listen-form"><label
+  class="check-label"><input id="listener-enabled" type="checkbox"> <span data-i18n="page.observe.listenEnable">상태 연결 사용 · 재시작 시 복원</span></label><div class="two-col"><label><span data-i18n="page.observe.cert">인증서 파일 절대 경로</span><input id="peer-cert"
+  required></label><label><span data-i18n="page.observe.certKey">키 파일 절대 경로</span><input id="peer-cert-key" required></label></div><div class="two-col"><label><span data-i18n="page.observe.bind">바인딩</span><input id="peer-host" value="127.0.0.1"
+  list="peer-bind-options" required><datalist id="peer-bind-options"><option value="127.0.0.1" data-i18n="page.observe.bindLocal">이 컴퓨터에서만</option><option value="0.0.0.0" data-i18n="page.observe.bindAll">모든 로컬 인터페이스 · 명시적으로
+  선택</option></datalist><span class="hint" data-i18n="page.observe.bindHint">Tailscale 전용이면 이 기기의 Tailscale IPv4를 입력하세요. 연결 실패 시 다른 주소로 자동 확장하지 않습니다.</span></label><label><span data-i18n="page.observe.port">관측 포트</span><input
+  id="peer-port" type="number" min="1024" max="65535" value="4318"></label></div><button data-i18n="page.observe.listenSave">상태 연결 설정 저장</button><p id="listener-settings-status" class="hint"
+  role="status"></p></form><pre id="peer-listener-info" hidden></pre></section><section class="card"><h3 data-i18n="page.observe.grantTitle">상대 기기의 읽기 전용 권한 만들기</h3><form id="peer-grant-form"><div
+  class="two-col"><label><span data-i18n="page.observe.peerName">상대 기기 이름</span><input id="grant-name" placeholder="WSL" required></label><label><span data-i18n="page.observe.peerNode">상대 node_id</span><input id="grant-node-id"
+  required></label></div><label data-i18n="page.observe.share">이 기기에서 공유할 프로젝트</label><div class="peer-project-options"></div><p class="hint" data-i18n="page.observe.grantHint">선택한 프로젝트의 목표 제목, 조건 판정과 검증 메타데이터를 공유합니다. 파일 본문·명령
+  출력·인증정보는 공유하지 않습니다.</p><button data-i18n="page.observe.grantCreate">만료 일회 연결 정보 만들기</button></form><pre id="peer-grant-info" hidden></pre></section><section class="card"><h3 data-i18n="page.observe.joinTitle">상대 기기의 TLS 상태 연결에
+  참여하기</h3><form id="peer-connect-form"><div class="two-col"><label><span data-i18n="page.observe.peerName">상대 기기 이름</span><input id="connect-name" placeholder="Mac" required></label><label><span data-i18n="page.observe.peerNode">상대 node_id</span><input
+  id="connect-node-id" required></label></div><label><span data-i18n="page.observe.peerUrl">상대의 사설 네트워크 주소</span><input id="peer-url" placeholder="https://사설-IPv4:포트" required data-i18n-attr="placeholder:page.observe.peerUrlExample"></label><label><span data-i18n="page.observe.fingerprint">상대 TLS SHA256
+  지문</span><input id="peer-fingerprint" required></label><label><span data-i18n="page.observe.peerCode">상대가 만든 일회 연결 코드</span><input id="peer-key" type="password" autocomplete="off" required></label><label data-i18n="page.observe.shareJoin">이 기기에서
+  공유할 프로젝트</label><div class="peer-project-options"></div><button data-i18n="page.observe.connect">읽기 전용 상태 연결</button></form></section><section><h3 data-i18n="page.observe.scopeTitle">연결 범위</h3><p data-i18n="page.observe.scope">같은 LAN 또는 Tailscale의 인증된 상대 상태를
+  관측합니다. 참여 기기의 목표 실행·일시정지·중지·프로그램 종료는 지원하지 않습니다. 상대에게 받은 상태를 다른 기기에 다시 전파하지 않습니다.</p><p data-i18n="page.observe.scopeCheck">서로 다른 실제 기기의 관측과 외부 HTTPS 접속은 별도로 검증해야 합니다. 방화벽이나 WSL 네트워크가 연결을 막는 경우
+  수동 설정이 필요하며, 연결 단절은 각 기기의 로컬 실행에 영향을 주지 않습니다.</p></section></details></section>
+</main>
+<footer id="ide-statusbar" class="ide-statusbar" role="status" hidden></footer>
+<div id="decision-sheet" class="decision-sheet" hidden><div class="sheet-backdrop" data-sheet-close></div><section class="sheet-panel" role="dialog"
+  aria-modal="true"
+  aria-labelledby="sheet-title" tabindex="-1"><header class="sheet-head"><h2 id="sheet-title" data-i18n="page.sheet.title">결정함</h2><button id="sheet-close" type="button" class="quiet"
+    aria-label="닫기"
+  data-sheet-close data-i18n-attr="aria-label:page.dialog.close">✕</button></header><div id="sheet-push" class="sheet-push"></div><div id="decision-alerts" class="decision-alerts" aria-live="polite">
+    </div><p id="sheet-empty"
+  class="hint sheet-empty" role="status" data-i18n="page.sheet.empty">지금 결정할 일이 없습니다.</p></section></div>
+<dialog id="session-dialog"><div class="dialog-head"><h2 data-i18n="page.session.newTitle">새 에이전트 만들기</h2><button data-close="session-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div>
+<form id="session-form"><div class="two-col"><label><span data-i18n="page.session.provider">공급자</span><select id="session-provider"><option value="codex">Codex</option><option
+  value="claude">Claude</option></select></label><label data-tier="collab"><span data-i18n="page.session.role">역할</span><select id="session-role"><option value="actor" data-i18n="page.session.roleWorker">실행</option><option
+  value="reviewer" data-i18n="page.session.roleReviewer">리뷰</option><option
+  value="coordinator" data-i18n="page.session.roleCoordinator">총괄</option></select></label></div>
+<details id="session-advanced" class="advanced-fold" data-adv="session-dialog"><summary data-i18n="page.session.advancedFold">고급 설정 · 연결 방식</summary><label id="session-connection-field"><span data-i18n="page.session.connection">Codex 연결
+  방식</span><select id="session-connection"><option value="app-server" data-i18n="page.session.managed">원탁의 AI 관리 에이전트</option><option value="desktop" data-i18n="page.session.desktop">기존
+  Codex 앱 연결</option></select></label></details>
+<label><span data-i18n="page.session.name">이름</span><input id="session-name" required maxlength="120" placeholder="예: 온디바이스 실행자" data-i18n-attr="placeholder:page.session.nameExample"></label>
+<label data-tier="collab"><span data-i18n="page.session.instructions">역할 설명</span><textarea id="session-instructions" maxlength="4000" rows="3"
+  placeholder="예: 변경 사항을 독립적으로 검토하고 문제와 근거를 정리합니다." data-i18n-attr="placeholder:page.session.instructionsExample"></textarea></label>
+<label><span data-i18n="page.session.folder">작업 폴더</span><div class="input-action"><input id="session-cwd" readonly placeholder="폴더를 선택하세요" aria-label="선택한 작업 폴더" data-i18n-attr="placeholder:page.session.folderHint;aria-label:page.session.folderLabel"><button id="browse-session"
+  type="button" data-i18n="page.session.browse">폴더 선택</button></div></label>
+<p class="hint" data-i18n="page.session.accessHint">실행은 선택한 폴더의 파일을 고칠 수 있습니다. 총괄과 리뷰는 읽기 전용입니다.</p>
+<p id="session-provider-status" class="hint"></p><p id="session-route-hint" class="hint" data-i18n="page.session.routeHint">Codex 앱에 등록된 같은 폴더의 프로젝트에 연결합니다. 앱에서 열기로 같은 ID의 진행·회신을 볼 수 있으며 준비 응답
+  1회가 발생합니다.</p>
+<p id="session-create-status" role="status" class="hint"></p><button id="recover-session-creation" type="button" class="full" hidden data-i18n="page.session.recover">생성 결과 다시 확인</button><button
+  id="create-session" class="primary full" type="submit" data-i18n="page.session.create">새 에이전트 만들기</button></form></dialog>
+<dialog id="session-edit-dialog"><div class="dialog-head"><h2 data-i18n="page.edit.title">에이전트 수정</h2><button data-close="session-edit-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><form
+  id="session-edit-form"><label><span data-i18n="page.edit.name">이름</span><input id="session-edit-name" required maxlength="120"></label><label><span data-i18n="page.edit.role">역할</span><select id="session-edit-role"><option
+  value="actor" data-i18n="page.session.roleWorker">실행</option><option value="reviewer" data-i18n="page.session.roleReviewer">리뷰</option><option value="coordinator" data-i18n="page.session.roleCoordinator">총괄</option><option value="custom" hidden data-i18n="page.edit.roleCustom">기존 직접
+  지정</option></select></label><label><span data-i18n="page.edit.instructions">역할 설명</span><textarea id="session-edit-instructions" maxlength="4000" rows="3"></textarea></label><label
+  id="session-edit-connection-field"><span data-i18n="page.edit.connection">실행 연결</span><select id="session-edit-connection"><option value="app-server" data-i18n="page.session.managed">원탁의 AI 관리 에이전트</option><option value="desktop" data-i18n="page.edit.desktop">기존
+  앱에서 실행 · 진행 표시</option></select></label><p id="session-edit-binding" class="small-value"></p><p class="hint" data-i18n="page.edit.hint">같은 에이전트 ID·대화·폴더와 요청 범위를 유지합니다. 앱 실행으로 전환하면 관리
+  연결의 실행권만 해제하며 앱의 권한 설정이 적용됩니다. 최신 역할과 설명은 이후 요청부터 적용하며 지금 작업을 시작하지 않습니다.</p><p id="session-edit-status" role="status" class="hint"></p><button
+  id="save-session-edit" class="primary full" type="submit" data-i18n="page.edit.save">변경 저장</button></form></dialog>
+<dialog id="session-model-dialog"><div class="dialog-head"><h2 data-i18n="page.model.title">모델 · 추론 강도</h2><button data-close="session-model-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><form
+  id="session-model-form"><p id="session-model-target" class="small-value"></p><label><span data-i18n="page.model.model">모델</span><div id="session-model-field"></div></label>
+  <div id="session-model-help"></div><label><span data-i18n="page.model.effort">추론 강도</span><select id="session-effort"><option
+  value="" data-i18n="page.model.effortDefault">공급자 기본</option></select></label><p class="hint" data-i18n="page.model.hint">목록에 없는 모델도 이름을 직접 쓸 수 있습니다. 다음 요청부터 적용하며 지금 작업을 시작하지 않습니다.</p><p
+  id="session-model-status" role="status" class="hint"></p><button id="save-session-model" class="primary full" type="submit" data-i18n="page.button.save">저장</button></form></dialog>
+<dialog id="folder-dialog"><div class="dialog-head"><h2 data-i18n="page.folder.title">작업 폴더 선택</h2><button data-close="folder-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><form
+  id="folder-form"><div class="input-action"><input id="folder-path" aria-label="폴더 절대 경로" data-i18n-attr="aria-label:page.folder.path"><button data-i18n="page.folder.go">이동</button></div></form><div id="folder-list"></div><button
+  id="select-folder" class="primary full" data-i18n="page.folder.use">이 폴더 사용</button></dialog>
+<dialog id="relay-review-dialog"><div id="relay-review-body"></div><button type="button" data-remote-close data-i18n="page.dialog.closeButton">닫기</button></dialog>
+<dialog id="roles-dialog"><form id="roles-form"><div class="dialog-head"><h2 data-i18n="page.roles.title">역할 바꾸기</h2><button type="button" data-close="roles-dialog"
+  aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><div id="roles-body" class="stack"></div><p id="roles-status" role="status" class="hint"></p><button id="roles-submit"
+  type="submit" class="primary full" disabled data-i18n="page.roles.submit">바꾸기</button></form></dialog>
+<dialog id="project-dialog"><form id="intake-form"><div class="dialog-head"><h2 data-i18n="page.intake.title">새 프로젝트</h2><button type="button" data-close="project-dialog"
+  aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><label><span data-i18n="page.intake.requirement">하고 싶은 일</span><textarea id="intake-requirement" maxlength="16000" rows="6"
+  placeholder="예: 사진 앨범 앱의 업로드 오류를 고쳐 주세요. 서버 코드는 건드리지 마세요." data-i18n-attr="placeholder:page.intake.requirementExample"></textarea></label><p class="hint" data-i18n="page.intake.hint">이 단계에서는 모델을 호출하지 않습니다. 다음 화면에서 기존 총괄 사용 또는 새 총괄 생성을 확인한 뒤,
+  총괄이 질문하며 사양을 채웁니다(질문 1회차마다 모델 요청 1번). 답이 모이면 사양을 확정하고 첫 목표를 고릅니다.</p><p id="intake-status" role="status"
+  class="hint"></p><details class="advanced-fold" data-adv="dialog-attach"><summary data-i18n="page.intake.attach">첨부(파일, 선택)</summary><div data-home-attach="dialog"></div></details>
+<button id="intake-submit" type="submit" class="primary full" data-i18n="page.intake.submit">총괄 선택하고 시작 준비</button></form><details class="advanced-fold"
+  data-adv="project-dialog"><summary data-i18n="page.intake.nameOnlyFold">고급 설정 · 요구사항 없이 이름만 등록</summary><form id="project-form"><label><span data-i18n="page.intake.name">프로젝트 이름</span><input id="project-name" required
+  maxlength="120" placeholder="예: Depth Anything 자체 학습" data-i18n-attr="placeholder:page.intake.nameExample"></label><button type="submit" class="full" data-i18n="page.intake.nameOnly">이름만 등록</button></form></details></dialog>
+<dialog id="review-dialog"><div class="dialog-head"><h2 data-i18n="page.review.title">실행 설정 확인</h2><button data-close="review-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><div
+  id="review-summary"></div><p data-i18n="page.review.usage">시작하면 선택한 에이전트의 모델 사용량이 발생합니다.</p><p id="task-launch-status" class="hint" role="status"></p><button id="start-run"
+  class="primary full" data-i18n="page.review.start">계획부터 시작</button></dialog>
+<dialog id="manual-dialog"><div class="dialog-head"><h2 id="manual-title" data-i18n="page.result.title">작업 결과 확인 — 승인할까요?</h2>
+<button data-close="manual-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><div id="manual-body"></div></dialog>
+<dialog id="force-remove-dialog"><div class="dialog-head"><h2 data-i18n="page.force.title">오프라인 기기 강제 내보내기</h2><button data-close="force-remove-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><p data-i18n="page.force.text">이
+        기기에 열린 예약이나 수동 예약이 있어 그냥은 내보낼 수 없습니다. 기기가 꺼져 있거나 응답하지 않을 때만 강제로 내보내세요. 이 기기 하드웨어의 예약은 취소·실패로 닫고, 이 기기 에이전트가 다른 하드웨어에 가진 대기·허가 예약과 가상 실행기 예약은 취소하며, 약속
+      기반으로 사용 중인 예약만 미확인으로 남겨 반납 확인을 받습니다. 풀린 하드웨어는 다음 대기 예약으로 넘어갑니다. 온라인 기기는 강제로 내보낼 수
+  없습니다.</p><button class="primary full" data-join-action="force-remove-confirmed" data-i18n="page.force.submit">강제로 내보내기</button></dialog><dialog id="reset-force-dialog"><div
+  class="dialog-head"><h2 data-i18n="page.resetForce.title">열린 예약이 남는 채로 지우기</h2><button data-close="reset-force-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><p id="reset-force-detail"></p><p data-i18n="page.resetForce.text">주관 기기에서
+  이 기기를 강제로 내보내야 예약이 풀립니다. 이 기기의 예약 목표는 멈춤 상태가 됩니다. 정말 지울 때만 누르세요.</p><button class="primary full" data-join-action="reset-forced" data-i18n="page.resetForce.submit">강제로
+  지우기</button></dialog><dialog id="reset-join-dialog"><div class="dialog-head"><h2 data-i18n="page.reset.title">합류 정보 지우기</h2><button data-close="reset-join-dialog"
+  aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><p data-i18n="page.reset.text">주관 기기에서 이 기기를 내보냈을 때만 지우세요. 아니면 주관 기기에서 이 기기를 내보낸 뒤 다시 참가해야 합니다. 지우면 기기 자격, 에이전트 예약 자격, 주관 기기 설정과 프로젝트 상태 연결이 모두
+  삭제됩니다.</p><button class="primary full" data-join-action="reset-confirmed" data-i18n="page.reset.submit">합류 정보 지우고 다시 참가</button></dialog><dialog id="reconcile-dialog"><div
+  class="dialog-head"><h2 data-i18n="page.reconcile.title">결과를 모르는 요청 확인</h2><button data-close="reconcile-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><p data-i18n="page.reconcile.text">해당 에이전트의 공급자 이력을 직접 확인하세요. 요청을 버려도 실행이 없었다는 보장이
+  아니며, 다음 단계는 직접 재개해야 합니다.</p><form id="reconcile-form"><label><span data-i18n="page.reconcile.note">확인 근거</span><textarea id="reconcile-note" required rows="3"></textarea></label><button
+  class="primary full" data-i18n="page.reconcile.submit">확인 후 요청 버리기</button></form></dialog>
+<dialog id="exit-dialog"><div class="dialog-head"><h2 data-i18n="page.exit.title">프로그램 종료</h2><button data-close="exit-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><p data-i18n="page.exit.text">새 작업·리뷰·리마인드를 차단하고 상태를
+  저장합니다. 다음 실행에서는 연결과 결과를 모르는 요청을 확인한 후 목표를 재개하세요.</p><label><span data-i18n="page.exit.mode">현재 작업 처리</span><select id="exit-mode"><option value="wait" data-i18n="page.exit.modeWait">현재 작업과 검증이 끝나면 종료 · 기본</option><option
+  value="abort" data-i18n="page.exit.modeAbort">관리 작업 중단 후 종료</option></select></label><p class="hint" data-i18n="page.exit.hint">중단은 원탁의 AI가 시작한 CLI 프로세스에만 적용합니다. 기존 공급자 앱을 종료하지 않습니다. 중단된 작업은 결과가 불확실할 수
+  있습니다.</p><button id="confirm-exit" class="primary full" data-i18n="page.exit.submit">상태 저장 후 종료</button></dialog>
+<dialog id="journal-dialog"><form id="journal-form"><div class="dialog-head"><h2 data-i18n="page.memo.title">최신 인계 메모</h2><button type="button" data-close="journal-dialog"
+  aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div><label><span data-i18n="page.memo.name">제목</span><input id="journal-title" required maxlength="160"></label><label><span data-i18n="page.memo.status">메모 상태</span><select id="journal-status"><option
+  value="backlog" data-i18n="page.memo.todo">할 일</option><option value="in_progress" data-i18n="page.memo.doing">진행 중</option><option value="paused" data-i18n="page.memo.paused">보류 · 재개 대기</option><option
+  value="completed" data-i18n="page.memo.done">완료</option></select></label><label><span data-i18n="page.memo.notes">현재 진행 · 역할별 인계 · 다음 작업</span><textarea id="journal-notes" rows="12" maxlength="16000"></textarea></label><p
+  class="hint" data-i18n="page.memo.hint">이 메모를 저장해도 목표가 시작되거나 중단되지 않습니다.</p><button class="primary" type="submit" data-i18n="page.button.save">저장</button></form></dialog>
+<dialog id="session-delete-dialog"><div class="dialog-head"><h2 data-i18n="page.remove.title">원탁 등록 삭제 확인</h2><button data-close="session-delete-dialog" aria-label="닫기" data-i18n-attr="aria-label:page.dialog.close">✕</button></div>
+<p id="session-delete-target"></p><p id="session-delete-message" role="status"></p>
+<p data-i18n="page.remove.text">원탁 등록만 제거합니다. 기존 대화·파일·완료 기록은 보존합니다.</p>
+<button id="session-delete-confirm" type="button" class="danger" data-i18n="page.remove.confirm">이 등록 삭제</button>
+<button type="button" data-close="session-delete-dialog" data-i18n="page.button.cancel">취소</button></dialog>
+</body></html>

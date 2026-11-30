@@ -1,0 +1,21 @@
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.local/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+artifacts/
+
+# Local authority provisioning belongs outside Git even with a custom data dir.
+resource-agent-connections.json
+resource-server.json
+resource-agent-credential*.json
+resource-server-credentials.json
+

@@ -1,0 +1,4909 @@
+{
+ "routes": {
+  "/api/access/login": {
+   "skipped": "로그인 절차"
+  },
+  "/api/agent-approvals": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/agents/detect": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "agents": [
+      "[]",
+      {
+       "action": {
+        "kind": "string"
+       },
+       "alternate": "object",
+       "checks": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string",
+         "labelMsg": {
+          "a": [
+           "[]",
+           null
+          ],
+          "k": "string"
+         },
+         "status": "string"
+        }
+       ],
+       "command": "string",
+       "label": "string",
+       "line": "string",
+       "lineMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       },
+       "notice": "object",
+       "path": "object",
+       "provider": "string",
+       "state": "string",
+       "usable": "boolean",
+       "version": "string"
+      }
+     ],
+     "checkedAt": "number",
+     "needsProject": "boolean"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/agents/models": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "catalog": {
+      "antigravity": {
+       "defaults": {
+        "actor": {
+         "effort": "object",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "object",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "object",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        null
+       ],
+       "models": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string"
+        }
+       ]
+      },
+      "claude": {
+       "aliasActual": {},
+       "checkedAt": "string",
+       "cliVersion": "object",
+       "defaults": {
+        "actor": {
+         "effort": "string",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "string",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "string",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        "string"
+       ],
+       "failed": "boolean",
+       "ids": {
+        "fable": "string",
+        "haiku": "string",
+        "opus": "string",
+        "sonnet": "string"
+       },
+       "models": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string"
+        }
+       ],
+       "origin": "string",
+       "originMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       },
+       "source": "string"
+      },
+      "codex": {
+       "checkedAt": "string",
+       "defaults": {
+        "actor": {
+         "effort": "string",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "string",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "string",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        "string"
+       ],
+       "models": [
+        "[]",
+        {
+         "defaultEffort": "string",
+         "efforts": [
+          "[]",
+          "string"
+         ],
+         "id": "string",
+         "isDefault": "boolean",
+         "label": "string"
+        }
+       ],
+       "provisional": "boolean",
+       "source": "string",
+       "status": "string"
+      },
+      "gemini": {
+       "defaults": {
+        "actor": {
+         "effort": "object",
+         "model": "object"
+        },
+        "lead": {
+         "effort": "object",
+         "model": "object"
+        },
+        "reviewer": {
+         "effort": "object",
+         "model": "object"
+        }
+       },
+       "efforts": [
+        "[]",
+        null
+       ],
+       "models": [
+        "[]",
+        null
+       ]
+      }
+     }
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/agents/quick": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/app-connections": {
+   "GET": {
+    "status": 200,
+    "shape": [
+     "[]",
+     {
+      "connected": "boolean",
+      "connection": "string",
+      "label": "string",
+      "labelMsg": {
+       "a": [
+        "[]",
+        null
+       ],
+       "k": "string"
+      },
+      "provider": "string",
+      "reason": "string",
+      "reasonMsg": {
+       "a": [
+        "[]",
+        null
+       ],
+       "k": "string"
+      }
+     }
+    ]
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/attachments/check-path": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/auth": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "csrf": "string",
+     "draftScope": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/bootstrap": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/decisions": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "counts": {
+      "byKind": {},
+      "here": "number",
+      "notify": "number",
+      "total": "number"
+     },
+     "errors": [
+      "[]",
+      null
+     ],
+     "generatedAt": "number",
+     "items": [
+      "[]",
+      null
+     ]
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/decisions/answer": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/deliveries/[A-Za-z0-9-]{1,80}/stream": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/deliveries/x": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "delivery": {
+      "attempts": [
+       "[]",
+       null
+      ],
+      "body": "string",
+      "createdAt": "number",
+      "detailVersion": "string",
+      "id": "string",
+      "kind": "string",
+      "projectId": "string",
+      "result": "string",
+      "runId": "string",
+      "sessionId": "string",
+      "status": "string",
+      "version": "number"
+     }
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/deliveries/x/reconcile": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/deliveries/x/recover": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/devices": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/devices/x/remove": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/diagnose": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/discover": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/events": {
+   "skipped": "이벤트 스트림(끝나지 않는 응답)"
+  },
+  "/api/external": {
+   "GET": {
+    "status": 500,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/external/access": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/external/access/check": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/external/prepare": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/external/public": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/external/users": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/external/users/x/password": {
+   "skipped": "외부 주소 설정"
+  },
+  "/api/folders": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/goals/quick": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/goals/quick/options": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "canLead": {
+      "<token>": {
+       "antigravity": "boolean",
+       "claude": "boolean",
+       "codex": "boolean"
+      }
+     },
+     "completions": [
+      "[]",
+      "string"
+     ],
+     "folderNames": {
+      "<token>": "string"
+     },
+     "folders": [
+      "[]",
+      "string"
+     ],
+     "minutes": [
+      "[]",
+      "number"
+     ],
+     "models": {
+      "antigravity": {
+       "defaults": {
+        "actor": {
+         "effort": "object",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "object",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "object",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        null
+       ],
+       "models": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string"
+        }
+       ]
+      },
+      "claude": {
+       "defaults": {
+        "actor": {
+         "effort": "string",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "string",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "string",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        "string"
+       ],
+       "models": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string"
+        }
+       ]
+      },
+      "codex": {
+       "defaults": {
+        "actor": {
+         "effort": "string",
+         "model": "string"
+        },
+        "lead": {
+         "effort": "string",
+         "model": "string"
+        },
+        "reviewer": {
+         "effort": "string",
+         "model": "string"
+        }
+       },
+       "efforts": [
+        "[]",
+        "string"
+       ],
+       "models": [
+        "[]",
+        {
+         "id": "string",
+         "label": "string"
+        }
+       ]
+      },
+      "gemini": {
+       "defaults": {
+        "actor": {
+         "effort": "object",
+         "model": "object"
+        },
+        "lead": {
+         "effort": "object",
+         "model": "object"
+        },
+        "reviewer": {
+         "effort": "object",
+         "model": "object"
+        }
+       },
+       "efforts": [
+        "[]",
+        null
+       ],
+       "models": [
+        "[]",
+        null
+       ]
+      }
+     },
+     "presets": [
+      "[]",
+      "string"
+     ],
+     "recentTexts": [
+      "[]",
+      "string"
+     ],
+     "workers": {
+      "<token>": [
+       "[]",
+       null
+      ]
+     }
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/goals/quick/plan": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "lines": [
+      "[]",
+      {
+       "auto": {
+        "model": "boolean",
+        "provider": "boolean"
+       },
+       "effort": "string",
+       "isNew": "boolean",
+       "key": "string",
+       "label": "string",
+       "labelMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       },
+       "model": "string",
+       "name": "object",
+       "provider": "string",
+       "readOnly": "boolean"
+      }
+     ],
+     "preset": "string"
+    }
+   }
+  },
+  "/api/helper/read": {
+   "skipped": "기기 도우미"
+  },
+  "/api/helper/reply": {
+   "skipped": "기기 도우미"
+  },
+  "/api/join": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/join/candidates": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/close": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/devices/x/agents/x/revoke": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/devices/x/remove": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/discover": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/host-setup": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/open": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/poll": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/probe": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/reconnect": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/removed/x/invite": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/requests/x/approve": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/reset": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/server": {
+   "skipped": "합류 절차"
+  },
+  "/api/join/start": {
+   "skipped": "합류 절차"
+  },
+  "/api/link": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "url": "string"
+    }
+   }
+  },
+  "/api/local-session": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/login": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/login/status": {
+   "skipped": "로그인 절차"
+  },
+  "/api/login/unlock": {
+   "skipped": "로그인 절차"
+  },
+  "/api/logout": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {}
+   }
+  },
+  "/api/mailbox": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/maintenance/logs": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/maintenance/update-check": {
+   "skipped": "기기·저장소를 바꾸는 유지보수"
+  },
+  "/api/memory/v1/projects/x/snapshot": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/network/paths": {
+   "skipped": "네트워크 설정"
+  },
+  "/api/peers/connect": {
+   "skipped": "다른 기기 연결"
+  },
+  "/api/peers/listen": {
+   "skipped": "다른 기기 연결"
+  },
+  "/api/peers/x/revoke": {
+   "skipped": "다른 기기 연결"
+  },
+  "/api/probe": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": [
+     "[]",
+     {
+      "app": "string",
+      "existing": "string",
+      "installed": "boolean",
+      "managed": "boolean",
+      "provider": "string",
+      "reason": "string",
+      "reasonMsg": {
+       "a": [
+        "[]",
+        null
+       ],
+       "k": "string"
+      },
+      "remote": "string",
+      "version": "string"
+     }
+    ]
+   }
+  },
+  "/api/progress": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "progress": {
+      "<token>": {
+       "commands": "number",
+       "deliveryId": "string",
+       "files": "number",
+       "kind": "string",
+       "last": "object",
+       "lastAt": "object",
+       "now": "object",
+       "projectId": "string",
+       "running": "boolean",
+       "sessionId": "string",
+       "startedAt": "number"
+      }
+     }
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       "string"
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/intake": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/intake/start": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       "string"
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/access(?:/revoke)": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/access-offer": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "offer": "object"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "offer": {
+      "digest": "string",
+      "pick": [
+       "[]",
+       {
+        "index": "number",
+        "kind": "string",
+        "needed": "boolean",
+        "risky": "boolean",
+        "value": "string",
+        "valueMsg": {
+         "a": [
+          "[]",
+          {
+           "a": [
+            "[]",
+            null
+           ],
+           "k": "string"
+          }
+         ],
+         "k": "string"
+        },
+        "what": "string",
+        "whatMsg": {
+         "a": [
+          "[]",
+          null
+         ],
+         "k": "string"
+        },
+        "why": [
+         "[]",
+         null
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "/api/projects/x/activity": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "at": "number",
+     "items": [
+      "[]",
+      {
+       "at": "number",
+       "id": "string",
+       "kind": "string",
+       "text": "string",
+       "textMsg": {
+        "a": [
+         "[]",
+         {
+          "a": [
+           "[]",
+           null
+          ],
+          "k": "string"
+         }
+        ],
+        "k": "string"
+       }
+      }
+     ],
+     "since": "number"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/autonomy-policy": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "accessOffer": "object",
+     "editable": "boolean",
+     "hardStops": [
+      "[]",
+      {
+       "id": "string",
+       "text": "string",
+       "textMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       },
+       "title": "string",
+       "titleMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       }
+      }
+     ],
+     "history": [
+      "[]",
+      null
+     ],
+     "planNeeds": [
+      "[]",
+      null
+     ],
+     "policy": {
+      "allowedCommands": [
+       "[]",
+       null
+      ],
+      "folder": "string",
+      "folderName": "string",
+      "leadMayDecide": [
+       "[]",
+       null
+      ],
+      "mustAsk": [
+       "[]",
+       null
+      ],
+      "network": {
+       "grantIds": [
+        "[]",
+        null
+       ]
+      },
+      "readExclude": [
+       "[]",
+       null
+      ],
+      "readFolders": [
+       "[]",
+       null
+      ],
+      "reviewRounds": "number",
+      "revision": "number",
+      "sameFailureLimit": "number",
+      "tools": {
+       "safeCommands": [
+        "[]",
+        "string"
+       ],
+       "testCommands": [
+        "[]",
+        "string"
+       ],
+       "writeInFolder": "boolean"
+      },
+      "updatedAt": "object"
+     },
+     "quietOn": "boolean",
+     "stored": "boolean",
+     "toolCatalog": [
+      "[]",
+      {
+       "defaultOff": "boolean",
+       "group": "string",
+       "id": "string",
+       "kind": "string",
+       "label": "string"
+      }
+     ]
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/autonomy-policy/allow-needs": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/autopilot": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/backlog": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "markdown": "string",
+     "name": "string",
+     "note": "string",
+     "noteMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     }
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/chat": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "activeRun": {
+      "goal": "string",
+      "id": "string",
+      "reason": "object",
+      "status": "string",
+      "version": "number"
+     },
+     "bundles": [
+      "[]",
+      null
+     ],
+     "deliveries": [
+      "[]",
+      {
+       "chatActions": [
+        "[]",
+        null
+       ],
+       "confirmedAt": "object",
+       "createdAt": "number",
+       "decisionCard": "object",
+       "decisionSummary": "object",
+       "entries": [
+        "[]",
+        null
+       ],
+       "finishedAt": "object",
+       "id": "string",
+       "kind": "string",
+       "roleSnapshot": "object",
+       "runId": "string",
+       "sessionId": "string",
+       "status": "string",
+       "summary": "object",
+       "targetRole": "string"
+      }
+     ],
+     "notes": [
+      "[]",
+      null
+     ],
+     "participants": {
+      "coordinator": {
+       "availability": "string",
+       "busy": "boolean",
+       "chatSupported": "boolean",
+       "id": "string",
+       "model": "object",
+       "name": "string",
+       "provider": "string",
+       "state": "string"
+      },
+      "reviewer": "object",
+      "worker": {
+       "availability": "string",
+       "busy": "boolean",
+       "chatSupported": "boolean",
+       "id": "string",
+       "model": "object",
+       "name": "string",
+       "provider": "string",
+       "state": "string"
+      }
+     },
+     "project": {
+      "id": "string",
+      "name": "string"
+     },
+     "queuedCount": "number"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/chat/actions/x": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/chat/x/close": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/checkpoints/x/1": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/delete-check": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "canDelete": "boolean",
+     "canStop": "boolean",
+     "projectId": "string",
+     "reason": "object",
+     "running": "boolean",
+     "runs": "number",
+     "sessions": "number",
+     "stopFirst": "boolean"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/goal-from-spec": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/handoff": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "deliveries": [
+      "[]",
+      {
+       "attempts": [
+        "[]",
+        null
+       ],
+       "body": "string",
+       "createdAt": "number",
+       "id": "string",
+       "kind": "string",
+       "projectId": "string",
+       "result": "string",
+       "runId": "string",
+       "sessionId": "string",
+       "status": "string",
+       "version": "number"
+      }
+     ],
+     "historyDirectory": "object",
+     "journal": [
+      "[]",
+      {
+       "archived": "boolean",
+       "createdAt": "number",
+       "id": "string",
+       "notes": "string",
+       "progress": {
+        "criteria": [
+         "[]",
+         null
+        ],
+        "status": "string"
+       },
+       "projectId": "string",
+       "revision": "number",
+       "runGoal": "string",
+       "runId": "string",
+       "status": "string",
+       "title": "string",
+       "updatedAt": "number"
+      }
+     ],
+     "pauseCheckpoints": [
+      "[]",
+      null
+     ],
+     "project": {
+      "continuation": {
+       "contract": {},
+       "contractDigest": "string",
+       "contractRevision": "number",
+       "documentRecords": [
+        "[]",
+        null
+       ],
+       "items": [
+        "[]",
+        {
+         "approval": "object",
+         "contentDigest": "string",
+         "contractDigest": "string",
+         "description": "string",
+         "id": "string",
+         "origin": "string",
+         "reason": "string",
+         "runId": "string",
+         "runVersion": "number",
+         "status": "string",
+         "title": "string",
+         "verification": "object"
+        }
+       ],
+       "version": "number"
+      },
+      "createdAt": "number",
+      "id": "string",
+      "intake": {
+       "firstGoals": [
+        "[]",
+        null
+       ],
+       "folder": "string",
+       "folderName": "string",
+       "goalChoices": [
+        "[]",
+        null
+       ],
+       "questions": [
+        "[]",
+        null
+       ],
+       "revision": "number",
+       "sources": {},
+       "spec": {},
+       "status": "string"
+      },
+      "name": "string"
+     },
+     "runs": [
+      "[]",
+      {
+       "createdAt": "number",
+       "goal": "string",
+       "id": "string",
+       "projectId": "string",
+       "sessionId": "string",
+       "status": "string",
+       "version": "number"
+      }
+     ],
+     "sessions": [
+      "[]",
+      {
+       "authMode": "string",
+       "capability": {
+        "observe": "string",
+        "receive": "string",
+        "remote": "string"
+       },
+       "createdAt": "number",
+       "cwd": "string",
+       "cwdName": "string",
+       "effort": "object",
+       "id": "string",
+       "instance": "string",
+       "instructions": "string",
+       "interface": "string",
+       "mode": "string",
+       "model": "object",
+       "name": "string",
+       "nativeId": "object",
+       "provider": "string",
+       "requestedId": "string",
+       "role": "string",
+       "state": "string",
+       "transport": "string"
+      }
+     ]
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/handoff/regenerate": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/handoff/source/x": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/handoff/summary": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/attachments(?:/remove)": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/draft": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/leads": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/managed-folder": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/plan-candidate/1": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/plan-drop": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/plan-files/1": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/intake/repair": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/journal?:/x": {
+   "GET": {
+    "status": 200,
+    "shape": [
+     "[]",
+     {
+      "archived": "boolean",
+      "createdAt": "number",
+      "id": "string",
+      "notes": "string",
+      "progress": {
+       "criteria": [
+        "[]",
+        null
+       ],
+       "status": "string"
+      },
+      "projectId": "string",
+      "revision": "number",
+      "runGoal": "string",
+      "runId": "string",
+      "status": "string",
+      "title": "string",
+      "updatedAt": "number"
+     }
+    ]
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       }
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/memory(?:/backfill(?:/x/revoke)?)": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/pause": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 500,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/quiet-decisions": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "counts": {
+      "confirmOpen": "number",
+      "resumeOpen": "number"
+     },
+     "generation": "object",
+     "generations": [
+      "[]",
+      null
+     ],
+     "group": "object",
+     "items": [
+      "[]",
+      null
+     ],
+     "next": "object",
+     "quietOn": "boolean",
+     "summary": "object",
+     "total": "number"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/quiet-decisions/x/add-needs": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/quiet-decisions/x/resolve": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/quiet-mode": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/roles/cancel": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/runs/x/artifacts/x": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/runs/x/manual-artifacts?:/x": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "files": [
+      "[]",
+      null
+     ],
+     "hash": "object"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/safe-commands": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/projects/x/title": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/push/status": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "available": "boolean",
+     "canSubscribe": "boolean",
+     "count": "number",
+     "error": "object",
+     "errorText": "object",
+     "publicKey": "object"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/push/subscribe": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/push/test": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/push/unsubscribe": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/register": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/grants": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/grants/x/connect": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/grants/x/publish": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/grants/x/revoke": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/manual-version": {
+   "GET": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/remote": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/review": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/review/x(?:/answer)": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/relay/setup": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/resources/config": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/resources/listener": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 500,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/add-time": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/criteria/x": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/delete": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "deleted": "boolean",
+     "runId": "string"
+    }
+   }
+  },
+  "/api/runs/x/deliveries": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/extend": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/manual-report(?:/full)": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runs/x/resume": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/runtime-context": {
+   "GET": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 403,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/session-creations/recover": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/[^/]+/terminal": {
+   "skipped": "터미널 창 열기"
+  },
+  "/api/sessions/attach": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/x/clear-approval": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/x/delete-check": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "blockers": [
+      "[]",
+      null
+     ],
+     "canDelete": "boolean",
+     "instance": "string",
+     "name": "string",
+     "provider": "string",
+     "scope": "string",
+     "scopeMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "sessionId": "string"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/x/edit": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string",
+     "stage": "string"
+    }
+   }
+  },
+  "/api/sessions/x/invite": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/x/mode": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 400,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/sessions/x/model": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "authMode": "string",
+     "capability": {
+      "observe": "string",
+      "receive": "string",
+      "remote": "string"
+     },
+     "createdAt": "number",
+     "cwd": "string",
+     "cwdName": "string",
+     "effort": "object",
+     "id": "string",
+     "instance": "string",
+     "instructions": "string",
+     "interface": "string",
+     "mode": "string",
+     "model": "object",
+     "name": "string",
+     "nativeId": "object",
+     "provider": "string",
+     "requestedId": "string",
+     "role": "string",
+     "state": "string",
+     "transport": "string"
+    }
+   }
+  },
+  "/api/sessions/x/reconnect": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 200,
+    "shape": {
+     "authMode": "string",
+     "capability": {
+      "observe": "string",
+      "receive": "string",
+      "remote": "string"
+     },
+     "createdAt": "number",
+     "cwd": "string",
+     "cwdName": "string",
+     "effort": "object",
+     "id": "string",
+     "instance": "string",
+     "instructions": "string",
+     "interface": "string",
+     "mode": "string",
+     "model": "object",
+     "name": "string",
+     "nativeId": "object",
+     "provider": "string",
+     "requestedId": "string",
+     "role": "string",
+     "state": "string",
+     "transport": "string"
+    }
+   }
+  },
+  "/api/sessions/x/terminal/release": {
+   "skipped": "터미널 창 열기"
+  },
+  "/api/sessions/x/test": {
+   "GET": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 202,
+    "shape": {
+     "authMode": "string",
+     "capability": {
+      "observe": "string",
+      "receive": "string",
+      "remote": "string"
+     },
+     "connectionTest": {
+      "checkpoint": "object",
+      "forRun": "object",
+      "id": "string",
+      "modelCalls": "number",
+      "phase": "string",
+      "reason": "string",
+      "reasonMsg": {
+       "a": [
+        "[]",
+        null
+       ],
+       "k": "string"
+      },
+      "responses": [
+       "[]",
+       null
+      ],
+      "startedAt": "number",
+      "status": "string"
+     },
+     "createdAt": "number",
+     "cwd": "string",
+     "cwdName": "string",
+     "effort": "object",
+     "id": "string",
+     "instance": "string",
+     "instructions": "string",
+     "interface": "string",
+     "mode": "string",
+     "model": "object",
+     "name": "string",
+     "nativeId": "object",
+     "provider": "string",
+     "requestedId": "string",
+     "role": "string",
+     "state": "string",
+     "transport": "string"
+    }
+   }
+  },
+  "/api/shared-hardware": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/shutdown": {
+   "skipped": "기기·저장소를 바꾸는 유지보수"
+  },
+  "/api/ssh-aliases": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "aliases": [
+      "[]",
+      null
+     ],
+     "local": "boolean"
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/state": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "adapters": [
+      "[]",
+      {
+       "app": "string",
+       "existing": "string",
+       "installed": "boolean",
+       "managed": "boolean",
+       "provider": "string",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       },
+       "remote": "string",
+       "version": "string"
+      }
+     ],
+     "archivedSessions": [
+      "[]",
+      null
+     ],
+     "capacity": {
+      "antigravity": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      },
+      "claude": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       }
+      },
+      "codex": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      },
+      "gemini": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      }
+     },
+     "cursor": "number",
+     "decisionSnapshot": "object",
+     "deliveries": [
+      "[]",
+      null
+     ],
+     "disabledProviders": [
+      "[]",
+      "string"
+     ],
+     "events": [
+      "[]",
+      {
+       "at": "number",
+       "data": {
+        "projectId": "string"
+       },
+       "kind": "string",
+       "seq": "number"
+      }
+     ],
+     "journal": [
+      "[]",
+      {
+       "archived": "boolean",
+       "createdAt": "number",
+       "id": "string",
+       "notes": "string",
+       "progress": {
+        "criteria": [
+         "[]",
+         null
+        ],
+        "status": "string"
+       },
+       "projectId": "string",
+       "revision": "number",
+       "runId": "string",
+       "status": "string",
+       "title": "string",
+       "updatedAt": "number"
+      }
+     ],
+     "journalStorage": {
+      "error": "object",
+      "exists": "boolean"
+     },
+     "lastStop": "object",
+     "lifecycle": "string",
+     "observation": "object",
+     "pauses": {},
+     "platform": {
+      "node": "string",
+      "os": "string",
+      "verified": "string"
+     },
+     "progress": {},
+     "projects": [
+      "[]",
+      {
+       "continuation": {
+        "documentRecords": [
+         "[]",
+         null
+        ],
+        "items": [
+         "[]",
+         {
+          "approval": "object",
+          "description": "string",
+          "id": "string",
+          "origin": "string",
+          "reason": "string",
+          "runId": "string",
+          "runVersion": "number",
+          "status": "string",
+          "title": "string",
+          "verification": "object"
+         }
+        ],
+        "version": "number"
+       },
+       "createdAt": "number",
+       "id": "string",
+       "intake": {
+        "firstGoals": [
+         "[]",
+         null
+        ],
+        "folder": "string",
+        "folderName": "string",
+        "goalChoices": [
+         "[]",
+         null
+        ],
+        "questions": [
+         "[]",
+         null
+        ],
+        "revision": "number",
+        "sources": {},
+        "spec": {},
+        "status": "string"
+       },
+       "lastActivityAt": "number",
+       "name": "string",
+       "quietTransition": "boolean"
+      }
+     ],
+     "resources": "object",
+     "runInfo": {},
+     "runs": [
+      "[]",
+      null
+     ],
+     "sessions": [
+      "[]",
+      {
+       "authMode": "string",
+       "connectionTest": {
+        "checkpoint": "object",
+        "id": "string",
+        "modelCalls": "number",
+        "phase": "string",
+        "reason": "string",
+        "reasonMsg": {
+         "a": [
+          "[]",
+          null
+         ],
+         "k": "string"
+        },
+        "startedAt": "number",
+        "status": "string"
+       },
+       "createdAt": "number",
+       "cwd": "string",
+       "cwdName": "string",
+       "effort": "object",
+       "id": "string",
+       "instance": "string",
+       "instructions": "string",
+       "interface": "string",
+       "mode": "string",
+       "model": "object",
+       "name": "string",
+       "nativeId": "object",
+       "provider": "string",
+       "role": "string",
+       "state": "string",
+       "transport": "string"
+      }
+     ]
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/state/summary": {
+   "GET": {
+    "status": 200,
+    "shape": {
+     "adapters": [
+      "[]",
+      {
+       "app": "string",
+       "existing": "string",
+       "installed": "boolean",
+       "managed": "boolean",
+       "provider": "string",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       },
+       "remote": "string",
+       "version": "string"
+      }
+     ],
+     "archivedSessions": [
+      "[]",
+      null
+     ],
+     "capacity": {
+      "antigravity": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      },
+      "claude": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         null
+        ],
+        "k": "string"
+       }
+      },
+      "codex": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      },
+      "gemini": {
+       "available": "boolean",
+       "reason": "string",
+       "reasonMsg": {
+        "a": [
+         "[]",
+         "string"
+        ],
+        "k": "string"
+       }
+      }
+     },
+     "cursor": "number",
+     "decisionSnapshot": {
+      "counts": {
+       "byKind": {
+        "continuationitem": "number",
+        "intakenogoals": "number"
+       },
+       "here": "number",
+       "notify": "number",
+       "total": "number"
+      },
+      "errors": [
+       "[]",
+       null
+      ],
+      "items": [
+       "[]",
+       {
+        "detail": "string",
+        "detailMsg": {
+         "a": [
+          "[]",
+          {
+           "a": [
+            "[]",
+            "string"
+           ],
+           "k": "string"
+          }
+         ],
+         "k": "string"
+        },
+        "here": "boolean",
+        "id": "string",
+        "info": "boolean",
+        "kind": "string",
+        "ledgerDigest": "string",
+        "notify": "boolean",
+        "options": [
+         "[]",
+         {
+          "id": "string",
+          "label": "string",
+          "labelMsg": {
+           "a": [
+            "[]",
+            null
+           ],
+           "k": "string"
+          },
+          "text": "string"
+         }
+        ],
+        "projectId": "string",
+        "recommendation": "string",
+        "summary": "string",
+        "summaryMsg": {
+         "a": [
+          "[]",
+          "string"
+         ],
+         "k": "string"
+        },
+        "title": "string",
+        "who": "string",
+        "whoMsg": {
+         "a": [
+          "[]",
+          null
+         ],
+         "k": "string"
+        }
+       }
+      ]
+     },
+     "deliveries": [
+      "[]",
+      null
+     ],
+     "disabledProviders": [
+      "[]",
+      "string"
+     ],
+     "events": [
+      "[]",
+      {
+       "at": "number",
+       "data": {
+        "projectId": "string"
+       },
+       "kind": "string",
+       "seq": "number"
+      }
+     ],
+     "journal": [
+      "[]",
+      {
+       "archived": "boolean",
+       "createdAt": "number",
+       "id": "string",
+       "notes": "string",
+       "progress": {
+        "criteria": [
+         "[]",
+         null
+        ],
+        "status": "string"
+       },
+       "projectId": "string",
+       "revision": "number",
+       "runId": "string",
+       "status": "string",
+       "title": "string",
+       "updatedAt": "number"
+      }
+     ],
+     "journalStorage": {
+      "error": "object",
+      "exists": "boolean"
+     },
+     "lastStop": "object",
+     "lifecycle": "string",
+     "observation": "object",
+     "pauses": {},
+     "platform": {
+      "node": "string",
+      "os": "string",
+      "verified": "string"
+     },
+     "progress": {},
+     "projects": [
+      "[]",
+      {
+       "autonomyPolicy": {
+        "leadMayDecide": "number",
+        "mustAsk": "number",
+        "revision": "number"
+       },
+       "continuation": {
+        "documentRecords": [
+         "[]",
+         null
+        ],
+        "items": [
+         "[]",
+         {
+          "approval": "object",
+          "description": "string",
+          "id": "string",
+          "origin": "string",
+          "reason": "string",
+          "runId": "string",
+          "runVersion": "number",
+          "status": "string",
+          "title": "string",
+          "verification": "object"
+         }
+        ],
+        "version": "number"
+       },
+       "createdAt": "number",
+       "id": "string",
+       "intake": {
+        "firstGoals": [
+         "[]",
+         null
+        ],
+        "folder": "string",
+        "folderName": "string",
+        "goalChoices": [
+         "[]",
+         null
+        ],
+        "questions": [
+         "[]",
+         null
+        ],
+        "revision": "number",
+        "sources": {},
+        "spec": {},
+        "status": "string"
+       },
+       "lastActivityAt": "number",
+       "name": "string",
+       "quietTransition": "boolean"
+      }
+     ],
+     "resources": "object",
+     "runInfo": {},
+     "runs": [
+      "[]",
+      null
+     ],
+     "serverBuild": "number",
+     "sessions": [
+      "[]",
+      {
+       "authMode": "string",
+       "connectionCapabilities": {
+        "inspect": "boolean",
+        "modelControl": "boolean",
+        "replyRecovery": "boolean",
+        "route": "string",
+        "terminal": "boolean",
+        "update": "boolean"
+       },
+       "connectionTest": {
+        "checkpoint": "object",
+        "id": "string",
+        "modelCalls": "number",
+        "phase": "string",
+        "reason": "string",
+        "reasonMsg": {
+         "a": [
+          "[]",
+          null
+         ],
+         "k": "string"
+        },
+        "startedAt": "number",
+        "status": "string"
+       },
+       "createdAt": "number",
+       "cwd": "string",
+       "cwdName": "string",
+       "effort": "object",
+       "id": "string",
+       "instance": "string",
+       "instructions": "string",
+       "interface": "string",
+       "mode": "string",
+       "model": "object",
+       "name": "string",
+       "nativeId": "object",
+       "provider": "string",
+       "role": "string",
+       "state": "string",
+       "transport": "string"
+      }
+     ]
+    }
+   },
+   "POST": {
+    "status": 404,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable/baseline": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable/blocks": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable/blocks/x/cancel": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable/reservations/x/release": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  },
+  "/api/timetable/settings": {
+   "GET": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   },
+   "POST": {
+    "status": 409,
+    "shape": {
+     "error": "string",
+     "errorMsg": {
+      "a": [
+       "[]",
+       null
+      ],
+      "k": "string"
+     },
+     "requestId": "string"
+    }
+   }
+  }
+ },
+ "records": {
+  "effects": {
+   "accessAdd": {
+    "status": 200,
+    "error": null,
+    "by": [
+     "network:public"
+    ]
+   }
+  },
+  "decisions": [
+   "access:public",
+   "spec:unknown"
+  ]
+ }
+}

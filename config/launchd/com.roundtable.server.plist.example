@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS 전용 예시입니다(기본 실행 방식은 터미널에서 띄우는 것입니다). 검토한 뒤 ~/Library/LaunchAgents에 직접 복사하고 launchctl로 올리세요. 원탁은 이 파일을 스스로 설치하지 않습니다(설치 순서는 docs/RUNNING.md의 「서버를 launchd가 소유하게 하기」). -->
+<!-- 서버를 터미널·에이전트 세션과 무관하게 돌립니다. KeepAlive는 꺼 두었습니다: 서버가 멈추면 자동으로 다시 뜨지 않고 서버 감시가 알립니다. -->
+<!-- 서버가 실행하는 폴더는 항상 AgentRoundtable-releases/current 링크입니다. 배포 스크립트(scripts/deploy-release.sh → scripts/start-server.sh)가 이 링크를 새 release로 바꾸고 `launchctl kickstart -k`로 다시 시작합니다. -->
+<plist version="1.0"><dict>
+<key>Label</key><string>com.roundtable.server</string>
+<key>ProgramArguments</key><array>
+  <string>/bin/sh</string><string>-c</string>
+  <string>cd "$HOME/Library/Application Support/AgentRoundtable-releases/current" &amp;&amp; exec /opt/homebrew/bin/node src/cli.js serve --no-open</string>
+</array>
+<key>EnvironmentVariables</key><dict>
+  <key>PATH</key><string>/Users/USERNAME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  <!-- 원하는 로케일(CLI·서버 출력 언어가 이를 따릅니다) -->
+  <key>LANG</key><string>en_US.UTF-8</string>
+</dict>
+<key>RunAtLoad</key><true/>
+<key>KeepAlive</key><false/>
+<key>StandardOutPath</key><string>/Users/USERNAME/Library/Application Support/AgentRoundtable/server.log</string>
+<key>StandardErrorPath</key><string>/Users/USERNAME/Library/Application Support/AgentRoundtable/server.log</string>
+</dict></plist>

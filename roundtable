@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+# This is the actual supervisor entry point, not an extra identity shim. exec
+# preserves its app-owned parent; an npm/ordinary-Node wrapper must not sit
+# between the macOS app and the supervisor used for native app tools.
+roundtable_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ "$#" -eq 0 ]; then set -- serve; fi
+if [ "$(uname -s)" = Darwin ] && [ -n "${CODEX_APP_TOOLS_PIPE_PATH:-}" ]; then
+  if [ -z "${CODEX_MCP_NODE_PATH:-}" ] || [ ! -x "$CODEX_MCP_NODE_PATH" ]; then
+    printf '%s\n' 'Mac 앱이 제공한 공식 Node 실행 정보를 확인하세요. 다른 실행체로 대체하지 않습니다.' >&2
+    exit 1
+  fi
+  exec "$CODEX_MCP_NODE_PATH" "$roundtable_root/src/cli.js" "$@"
+fi
+exec node "$roundtable_root/src/cli.js" "$@"
